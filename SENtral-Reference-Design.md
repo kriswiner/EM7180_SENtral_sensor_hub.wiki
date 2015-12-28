@@ -37,6 +37,7 @@ _Signal carrying traces_
 
 ![Top layer](https://cloud.githubusercontent.com/assets/6698410/12013429/6ab912b0-accb-11e5-8ee3-1255a1b74021.jpeg)
 
-_Top layer copper_
+_Top layer signal plane_
 
-
+![layer 2 GND plane](https://cloud.githubusercontent.com/assets/6698410/12013432/717ea31c-accb-11e5-94c5-a50e84dbf9f6.jpeg)
+Layer 2 GND plane
