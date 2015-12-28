@@ -1,1 +1,1 @@
-e have mentioned that the SENtral needs to load a ~24 kbyte configuration file typically by reading it from the on-board EEPROM upon power on. But what is in the configuration file and how does it get onto the EEPROM. We will discuss that next.
+We have mentioned that the SENtral needs to load a ~24 kbyte configuration file typically by reading it from the on-board EEPROM upon power on. But what is in the configuration file and how does it get onto the EEPROM. We will discuss that next.
