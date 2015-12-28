@@ -21,21 +21,21 @@ If one simply constructs a 32 bit integer from the four bytes and recasts the re
      `destination[0] = uint32_reg_to_float (&rawData[12]); // Qw`     
    `}`    
 
-The function reads sixteen bytes starting with the address 0x00, defined in the host-side program to be EM7180_QX, the first of sixteen registers containing thee quaternion data. These sixteen bytes contain all the information necessary to construct the four floating point quaternions. The four bytes corresponding to each of four quaternions (16 bytes total) are passed to a stitching function that takes four individual bytes for each quaternion element, constructs a 32-bit unsigned integer, and then properly converts the integer to a floating point number between 0 and 1. Here is that function:
+The function reads sixteen bytes starting with the address 0x00, defined in the host-side program to be EM7180_QX, the first of sixteen registers containing the quaternion data. These sixteen bytes contain all the information necessary to construct the four floating point quaternions. The four bytes corresponding to each of four quaternions (16 bytes total) are passed to a stitching function that takes four individual bytes for each quaternion element, constructs a 32-bit unsigned integer, and then properly converts the integer to a floating point number between 0 and 1. Here is that function:
 
-static inline float uint32_reg_to_float (uint8_t *buf)
-{
-  union {
-    uint32_t ui32;
-    float f;
-  } u;
+static inline float uint32_reg_to_float (uint8_t *buf)   
+{    
+  union {    
+    uint32_t ui32;    
+    float f;    
+  } u;     
 
-  u.ui32 =     (((uint32_t)buf[0]) +
-               (((uint32_t)buf[1]) <<  8) +
-               (((uint32_t)buf[2]) << 16) +
-               (((uint32_t)buf[3]) << 24));
-  return u.f;
-}
+  u.ui32 =     (((uint32_t)buf[0]) +    
+               (((uint32_t)buf[1]) <<  8) +    
+               (((uint32_t)buf[2]) << 16) +     
+               (((uint32_t)buf[3]) << 24));     
+  return u.f;     
+}      
 
 The function gets passed a pointer to the four bytes making up one component of the quaternion (Qx, for exampe). The function employs a union to store the uint32_t word constructed from the four bytes and then returns the memory location of the word as a floating point number. This floating point number is then stored in one of four destination arrays, each representing the quaternion element in the proper floating point format. The end result is that the four floating point elements of the destination array in the readSENtralQuatData function return the correct floating point values of the quaternion data to the host program. 
 
