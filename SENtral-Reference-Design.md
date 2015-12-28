@@ -25,5 +25,8 @@ Because the SENtral device package itself is very small, we have chosen the othe
 The board layout attempts to use good capacitive bypass filtering on the power lines and to keep the digital lines on the bottom of the four layers. Here is the layout front and back:
 
 ![Front of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/1377b034ff68b0b59d08299309d48858.png)
-![Back of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/5801e115f85946de2a1c0f53169e2245.png)
+
+![Back  of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/5801e115f85946de2a1c0f53169e2245.png)
+
+You can see how the I2C bus to the host is a short connection from the SENtral to the edge connections. The SENtral master bus traverses from the SENtral to the MPU9250 to the EEPROM and then BMP280 barometer mostly on the back side of the board farthest away from the sensors and their analog power sources. Furthermore, we have included copper exclusion regions on the top layer directly below the pressure sensor and on all layers underneath the MPU9250 to minimize coupling of the board currents to the magnetometer. This is standard practice for MEMS sensors and magnetometers.
 
