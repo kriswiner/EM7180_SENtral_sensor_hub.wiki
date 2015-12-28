@@ -10,10 +10,11 @@ Where the four quaternions that represent a unique orientation is 3D space are t
 
 If one simply constructs a 32 bit integer from the four bytes and recasts the result into a floating point type, the result will not be correct. The correct approach is to use a union function. First, let us take a look at one way to read the quaternions from the SENtral via the following function:
 
-`void readSENtralQuatData(float * destination)`
+`void readSENtralQuatData(float * destination)`     
    `{`     
      `uint8_t rawData[16];  // x/y/z quaternion register data stored here`    
-     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]); // Read the sixteen raw data registers into data array`   
+     // Read the sixteen raw data registers into data array`    
+     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]);    
      `destination[1] = uint32_reg_to_float (&rawData[0]);  // Qx`    
      `destination[2] = uint32_reg_to_float (&rawData[4]);  // Qy`   
      `destination[3] = uint32_reg_to_float (&rawData[8]);  // Qz`    
