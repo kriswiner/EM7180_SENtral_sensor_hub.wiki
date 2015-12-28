@@ -35,16 +35,19 @@ You can see how the I2C bus to the host is a short connection from the SENtral t
 Here are the four layers showing the signal carrying traces on the top and bottom layers and power and ground planes in between:
 
 ![SENtral Reference Design Circutry](https://cloud.githubusercontent.com/assets/6698410/12013427/645ae4de-accb-11e5-8d94-5be115da349f.jpeg)
-_Signal carrying traces_
+
+_Signal carrying traces top and bottom_
 
 ![Top layer](https://cloud.githubusercontent.com/assets/6698410/12013429/6ab912b0-accb-11e5-8ee3-1255a1b74021.jpeg)
 
 _Top layer signal plane_
 
 ![layer 2 GND plane](https://cloud.githubusercontent.com/assets/6698410/12013432/717ea31c-accb-11e5-94c5-a50e84dbf9f6.jpeg)
+
 _Layer 2 GND plane_
 
 ![Layer 3 3V3 power plane](https://cloud.githubusercontent.com/assets/6698410/12013433/773591bc-accb-11e5-92db-caeb04b0b300.jpeg)
+
 _Layer 3 3V3 power plane_
 
 ![Layer 4 signal plane](https://cloud.githubusercontent.com/assets/6698410/12013435/7adbec3a-accb-11e5-8be4-f9dbaad8b8c5.jpeg)
