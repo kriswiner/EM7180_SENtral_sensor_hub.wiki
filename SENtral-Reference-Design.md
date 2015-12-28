@@ -44,3 +44,9 @@ _Layer 2 GND plane_
 
 ![Layer 3 3V3 power plane](https://cloud.githubusercontent.com/assets/6698410/12013433/773591bc-accb-11e5-92db-caeb04b0b300.jpeg)
 _Layer 3 3V3 power plane_
+
+![Layer 4 signal plane](https://cloud.githubusercontent.com/assets/6698410/12013435/7adbec3a-accb-11e5-8be4-f9dbaad8b8c5.jpeg)
+
+_Layer 4 signal plane_
+
+I hope the attempt to separate the noisy digital I2C slave bus from the top analog power pins and the attempt to isolate the MPU9250 from magnetic interference on this small board is obvious. That this board can routinely achieve better than 2 degree heading accuracy after proper calibration is evidence of sufficient success.
