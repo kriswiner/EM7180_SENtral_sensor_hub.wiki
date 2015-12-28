@@ -24,5 +24,6 @@ Because the SENtral device package itself is very small, we have chosen the othe
 
 The board layout attempts to use good capacitive bypass filtering on the power lines and to keep the digital lines on the bottom of the four layers. Here is the layout front and back:
 
-![Front of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/1377b034ff68b0b59d08299309d48858.png)![Back of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/5801e115f85946de2a1c0f53169e2245.png)
+![Front of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/1377b034ff68b0b59d08299309d48858.png)
+![Back of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/5801e115f85946de2a1c0f53169e2245.png)
 
