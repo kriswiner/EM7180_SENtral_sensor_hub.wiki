@@ -44,13 +44,15 @@ The function gets passed a pointer to the four bytes making up one component of 
 
 In order to convert quaternion data into absolute orientation data reported as Euler angles (also known as heading, pitch, and roll), the following relations can be used:
  
-Heading = atan2[(Qx2 – Qy2 – Qz2 + Qw2), 2*(QxQy + QzQw)] 
-Pitch = asin[-2*(QxQz – QyQw)] 
-Roll = atan2[(–Qx2 – Qy2 + Qz2 + Qw2), 2*(QxQw + QyQz)] ,
+Heading = atan2[(Qx2 – Qy2 – Qz2 + Qw2), 2*(QxQy + QzQw)]    
+Pitch = asin[-2*(QxQz – QyQw)]      
+Roll = atan2[(–Qx2 – Qy2 + Qz2 + Qw2), 2*(QxQw + QyQz)] ,       
 
-where the quaternions Qx, Qy, Qz, Qw are the outputs from the SENtral in the NED convention and the results are in radians. In order to convert to degrees multiply the result by 180/. ( = 3.14159…).  
+where the quaternions Qx, Qy, Qz, Qw are the outputs from the SENtral in the NED convention and the results are in radians. In order to convert to degrees multiply the result by 180/pi. (pi = 3.14159…).  
 
-The atan2 function produces values between – and +. In order to have the heading behave like a compass and report from 0 to 360 degrees, translate by (add) 2 whenever the heading result is negative (<0) before converting to degrees. 
+The atan2 function produces values between –pi and +pi. In order to have the heading behave like a compass and report from 0 to 360 degrees, translate by (add) 2pi whenever the heading result is negative (<0) before converting to degrees. 
+
 Verify that the SENtral is configured properly by confirming that the heading varies between 0° – 360°. (i.e. it matches what you would expect on a compass) and increases in the clockwise direction. Also that the pitch increases when pitching upward and the range is ±180°., and that the roll increases when rolling clockwise and the range is ±90°. 
-Lastly, since magnetic North and True North can deviate depending on the magnetic declination, some consideration of this effect can produce a more accurate absolute orientation. For example, the magnetic declination was 13 degrees 40 minutes East in San Francisco on 9/18/2015, meaning one has to subtract 13.7 degrees from the heading to get True North. It is better to do this before the addition of 2 in the above translation test to avoid large discontinuities in heading.
+
+Lastly, since magnetic North and True North can deviate depending on the magnetic declination, some consideration of this effect can produce a more accurate absolute orientation. For example, the magnetic declination was 13 degrees 40 minutes East in San Francisco on 9/18/2015, meaning one has to subtract 13.7 degrees from the heading to get True North. It is better to do this before the addition of 2pi in the above translation test to avoid large discontinuities in heading.
 
