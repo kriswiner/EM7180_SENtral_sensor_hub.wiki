@@ -40,4 +40,7 @@ _Signal carrying traces_
 _Top layer signal plane_
 
 ![layer 2 GND plane](https://cloud.githubusercontent.com/assets/6698410/12013432/717ea31c-accb-11e5-94c5-a50e84dbf9f6.jpeg)
-Layer 2 GND plane
+_Layer 2 GND plane_
+
+![Layer 3 3V3 power plane](https://cloud.githubusercontent.com/assets/6698410/12013433/773591bc-accb-11e5-92db-caeb04b0b300.jpeg)
+_Layer 3 3V3 power plane_
