@@ -12,12 +12,18 @@ If one simply constructs a 32 bit integer from the four bytes and recasts the re
 
 `void readSENtralQuatData(float * destination)`
    `{`
-     `uint8_t rawData[16];  // x/y/z quaternion register data stored here`
-     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]); // Read the sixteen raw data registers into data array`
-     `destination[1] = uint32_reg_to_float (&rawData[0]);  // Qx`
-     `destination[2] = uint32_reg_to_float (&rawData[4]);  // Qy`
-     `destination[3] = uint32_reg_to_float (&rawData[8]);  // Qz`
-     `destination[0] = uint32_reg_to_float (&rawData[12]); // Qw`
+     `uint8_t rawData[16];  // x/y/z quaternion register data stored here`    
+
+     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]); // Read the sixteen raw data registers into data array`   
+
+     `destination[1] = uint32_reg_to_float (&rawData[0]);  // Qx`    
+
+     `destination[2] = uint32_reg_to_float (&rawData[4]);  // Qy`   
+
+     `destination[3] = uint32_reg_to_float (&rawData[8]);  // Qz`    
+
+     `destination[0] = uint32_reg_to_float (&rawData[12]); // Qw`     
+
    `}`
 
 The function reads sixteen bytes starting with the address 0x00, defined in the host-side program to be EM7180_QX, the first of sixteen registers containing thee quaternion data. These sixteen bytes contain all the information necessary to construct the four floating point quaternions. The four bytes corresponding to each of four quaternions (16 bytes total) are passed to a stitching function that takes four individual bytes for each quaternion element, constructs a 32-bit unsigned integer, and then properly converts the integer to a floating point number between 0 and 1. Here is that function:
