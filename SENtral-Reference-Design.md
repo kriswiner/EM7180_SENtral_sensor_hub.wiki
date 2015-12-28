@@ -28,5 +28,9 @@ The board layout attempts to use good capacitive bypass filtering on the power l
 
 ![Front of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/1377b034ff68b0b59d08299309d48858.png)![Back  of Reference Design](https://644db4de3505c40a0444-327723bce298e3ff5813fb42baeefbaa.ssl.cf1.rackcdn.com/11b29328c763d18a5c367a8b81967092.png)
 
-You can see how the I2C bus to the host is a short connection from the SENtral to the edge through-holes marked SDA and SCL. The SENtral master bus travels from the SENtral to the MPU9250 to the EEPROM and then to the BMP280 barometer mostly on the back side of the board farthest away from the sensors and their analog power sources. Furthermore, we have included copper exclusion regions on the top layer directly below the pressure sensor and on all layers underneath the MPU9250 to minimize coupling of the board currents to the magnetometer. This is standard practice for MEMS sensors and magnetometers. There is
+You can see how the I2C bus to the host is a short connection from the SENtral to the edge through-holes marked SDA and SCL. The SENtral master bus travels from the SENtral to the MPU9250 to the EEPROM and then to the BMP280 barometer mostly on the back side of the board farthest away from the sensors and their analog power sources. Furthermore, we have included copper exclusion regions on the top layer directly below the pressure sensor and on all layers underneath the MPU9250 to minimize coupling of the board currents to the magnetometer. This is standard practice for MEMS sensors and magnetometers. 
+
+Here are the four layers showing the signal carrying traces on the top and bottom layers and power and ground planes in between:
+
+![SENtral Reference Design Circutry](https://cloud.githubusercontent.com/assets/6698410/12013427/645ae4de-accb-11e5-8d94-5be115da349f.jpeg)
 
