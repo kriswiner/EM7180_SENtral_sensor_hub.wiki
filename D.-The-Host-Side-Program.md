@@ -4,7 +4,7 @@ The SENtral requires a host and the host requires a program to tell it how to in
 
 From the data sheet, the quaternion data produced by the SENtral sensor fusion engine can be read by the host according to the following table:
 
- 
+ ![table](https://cloud.githubusercontent.com/assets/6698410/12013960/0c673a96-acd7-11e5-8aa6-41519fde7df9.gif)
 
 Where the four quaternions that represent a unique orientation is 3D space are to be constructed from four bytes each. How is this to be accomplished?
 
