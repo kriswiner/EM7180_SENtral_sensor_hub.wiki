@@ -6,7 +6,7 @@ The SENtral uses two distinct I2C buses; it communicates with the host via an I2
 
 The SENtral manages the slave sensors via the master I2C bus, and uses the sensor interrupts to indicate new sensor data is ready to be read by the SENtral and processed. The SENtral can operate with voltages between 1.6 and 3.3 V , a range including the 1.8 V typical for digital IO to minimize power usage and keep analog signals separate from relatively noisier digital ones. It is also possible (and convenient) to use 3V3 power for both the digital lines and all of the sensors and the SENtral, minimizing different power sources and simplifying the layout design. We shall see that even without separate analog and digital circuitry we can achieve outstanding, low-jitter sensor fusion performance. But with a little more effort and a more complicated board design, such performance might be further improved.
 
-The last feature of the layout is the interrupt line from the SENtral to the host, which allows the host to sleep or perform other tasks while the sensor data is gathered and processed by the SENtral, only requiring host attention when a new quaternion or heading solution is available as means to minimize power usage.
+The last feature of the layout is the interrupt line from the SENtral to the host, which allows the host to sleep or perform other tasks while the sensor data is gathered and processed by the SENtral, only requiring host attention when a new quaternion or heading solution is available as a means to minimize power usage.
 
 Let's look at an actual design using the EM7180, the MPU9250 accel, gyro, and magnetometer and the BMP280 barometer.
 
