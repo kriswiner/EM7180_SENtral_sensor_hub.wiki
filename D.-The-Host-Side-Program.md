@@ -37,10 +37,10 @@ static inline float uint32_reg_to_float (uint8_t *buf)
   return u.f;     
 }      
 
-The function gets passed a pointer to the four bytes making up one component of the quaternion (Qx, for exampe). The function employs a union to store the uint32_t word constructed from the four bytes and then returns the memory location of the word as a floating point number. This floating point number is then stored in one of four destination arrays, each representing the quaternion element in the proper floating point format. The end result is that the four floating point elements of the destination array in the readSENtralQuatData function return the correct floating point values of the quaternion data to the host program. 
+The function gets passed a pointer to the four bytes making up one component of the quaternion (Qx, for example). The function employs a union to store the uint32_t word constructed from the four bytes and then returns the memory location of the word as a floating point number. This floating point number is then stored in one of four destination arrays, each representing the quaternion element in the proper floating point format. The end result is that the four floating point elements of the destination array in the readSENtralQuatData function return the correct floating point values of the quaternion data to the host program. 
 
  
-Heading, Pitch, and Roll 
+**Heading, Pitch, and Roll **
 
 In order to convert quaternion data into absolute orientation data reported as Euler angles (also known as heading, pitch, and roll), the following relations can be used:
  
