@@ -18,5 +18,5 @@ Ultimate Sensor Fusion Solution means you do not have to become an expert in all
 
 ![](https://cloud.githubusercontent.com/assets/6698410/11551753/019db928-9931-11e5-99bf-5ede3555a8d8.jpg)
 
-The remainder of this wiki entry will serve as a guide to using this remarkable new device. Your questions and comments are welcome and will help to make this wiki as useful as it can be.
+The remainder of this wiki entry will serve as a guide to using this remarkable new device. Your questions and comments are welcome and will help to make this wiki as useful as it can be. Comment here or PM me at onehorse@earthlink.net.
 
