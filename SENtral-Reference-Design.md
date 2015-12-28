@@ -55,3 +55,5 @@ _Layer 3 3V3 power plane_
 _Layer 4 signal plane_
 
 I hope the attempt to separate the noisy digital I2C slave bus from the top analog power pins and the attempt to isolate the MPU9250 from magnetic interference on this small board is obvious. That this board can routinely achieve better than 2 degree heading accuracy after proper calibration is evidence of sufficient success.
+
+Notice that the MPU9250 is place in the exact center of the board; this means that rotations will not be misinterpreted as accelerations thereby minimizing data error. The board is sized to fit directly onto a [Teensy](www.pjrc.com/teensy) 3.X microcontroller, which has a 96 MHz ARM Cortex M4 processor with plenty of peripherals but is as easy to use as any Arduino controller. It makes an ideal host microcontroller for the SENtral. The reference board can be used with almost any microcontroller, just remember the sensors and the SENtral are 2.4 v - 3.3 V only. **Do not use this board with a 5 V microcontroller without the appropriate [logic level translation](https://www.tindie.com/products/onehorse/lsf0108-logic-level-translator/)!**
