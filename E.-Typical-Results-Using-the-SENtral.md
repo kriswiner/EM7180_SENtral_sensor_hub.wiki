@@ -1,1 +1,3 @@
 We will discuss the results from simple tests anyone can perform at home using the SENtral reference board and a host microcontroller running the program we just discussed. The great thing about such simple tests is that they can be performed in just a few minutes with any sensor fusion solution, including the one in your smart phone, and you can see rather quickly the value provided by the Ultimate Sensor Fusion Solution compared to everything else out there.
+
+![Test results](https://www.tindie.com/products/onehorse/ultimate-sensor-fusion-solution/#)
