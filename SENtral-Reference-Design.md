@@ -8,3 +8,9 @@ The SENtral manages the slave sensors via the master I2C bus, and uses the senso
 
 The last feature of the layout is the interrupt line from the SENtral to the host, which allows the host to sleep or perform other tasks while the sensor data is gathered and processed by the SENtral, only requiring host attention when a new quaternion or heading solution is available as means to minimize power usage.
 
+Let's look at an actual design using the EM7180, the MPU9250 accel, gyro, and magnetometer and the BMP280 barometer.
+
+![](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2015-12-03T05:03:27.742Z-EM7180MPU9250.sch.jpg.855x570_q85_pad_rcrop.png)
+
+You can recognize the two I2c buses from the ideal layout.
+
