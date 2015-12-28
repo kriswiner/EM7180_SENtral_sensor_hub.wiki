@@ -1,3 +1,3 @@
-Welcome to the EM7180_SENtral_sensor_hub wiki!
+Welcome to the EM7180 SENtral Motion Co-Processor wiki!
 
-This wiki provides a User's Guide for the SENtral sensor fusion co-processor.
+This wiki provides a User's Guide for the [SENtral](https://www.emdeveloper.com/?page_id=105) motion co-processor.
