@@ -10,7 +10,7 @@ The last feature of the layout is the interrupt line from the SENtral to the hos
 
 Let's look at an actual design using the EM7180, the MPU9250 accel, gyro, and magnetometer and the BMP280 barometer.
 
-![](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2015-12-03T05:03:27.742Z-EM7180MPU9250.sch.jpg.855x570_q85_pad_rcrop.png)
+![](https://cloud.githubusercontent.com/assets/6698410/12013154/d1f6072c-acc5-11e5-9e3d-5815e329f337.jpg)
 
 You can recognize the two I2c buses from the ideal layout.
 
