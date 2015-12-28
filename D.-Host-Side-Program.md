@@ -1,0 +1,1 @@
+The SENtral requires a host and the host requires a program to tell it ho to initialize, configure and read from the SENtral. We will discuss that here.
