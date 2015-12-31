@@ -18,3 +18,5 @@ When the SENtral is powered on, it reads the configuration file from the EEPROM 
 
 ![SENtral output after EEPROM read](https://cloud.githubusercontent.com/assets/6698410/12068912/af28d836-afcd-11e5-9fc2-e0311e59e1c6.jpg)
 
+There is a very useful tool called the [SENtral Configuration Tool](https://www.emdeveloper.com/?page_id=105) available (registration required) at the SENtral toolkit link on the www.emdeveloper.com/library website.
+
