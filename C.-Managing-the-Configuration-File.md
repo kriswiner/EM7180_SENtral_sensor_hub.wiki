@@ -10,4 +10,11 @@ Firstly, let's look at the configuration file structure. From the data sheet:
 
 we see that the configuration file format is a series of bytes corresponding to the information required by the SENtral to properly function. The first two bytes for all EM7180 configuration files are 0x2A and 0x65, which is simply a label signifying an EM7180 configuration file. Next comes two bytes telling the SENtral whether to execute the "programming" read from the configuration file and at what speed to run the I2C bus. Then follows a checksum to confirm the integrity of the configuration file data, and then the configuration file data proper. Here are the first few bytes of a configuration file for the Ultimate Sensor Fusion Solution coupling the EM7180 with the MPU9250 IMU and the MS5637 barometer:
 
+![USFS config file](https://cloud.githubusercontent.com/assets/6698410/12068729/b005d5d8-afc8-11e5-9cec-f5ab46f04e5c.jpg)
+
+You can see the first two bytes correspond to the magic bytes 0x2A and 0x65, as they should. The next byte tell the SENtral to execute the EEPROM instructions after uploading (0x00), and the fourth byte (0x12) contains the SENtral ROM version 0xE69 via bit 4 (confirmed by SENtral I2C register read) and tells the SENtral that the speed of the I2C bus is 400 kbits/s via bit 1. 
+
+When the SENtral is powered on, it reads the configuration file from the EEPROM automatically and it is possible to confirm the ROM and RAM versions from SENtral register reads by the host:
+
+
 
