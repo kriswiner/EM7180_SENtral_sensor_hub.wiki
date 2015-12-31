@@ -16,5 +16,5 @@ You can see the first two bytes correspond to the magic bytes 0x2A and 0x65, as 
 
 When the SENtral is powered on, it reads the configuration file from the EEPROM automatically and it is possible to confirm the ROM and RAM versions from SENtral register reads by the host:
 
-
+![SENtral output after EEPROM read](https://cloud.githubusercontent.com/assets/6698410/12068912/af28d836-afcd-11e5-9fc2-e0311e59e1c6.jpg)
 
