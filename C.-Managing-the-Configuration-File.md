@@ -6,5 +6,8 @@ The configuration file construction and loading is discussed in detail in the EM
 
 Firstly, let's look at the configuration file structure. From the data sheet:
 
+![configuration file format](https://cloud.githubusercontent.com/assets/6698410/12068726/9271480e-afc8-11e5-9dfa-b0528e89cf2e.jpg)
+
+we see that the configuration file format is a series of bytes corresponding to the information required by the SENtral to properly function. The first two bytes for all EM7180 configuration files are 0x2A and 0x65, which is simply a label signifying an EM7180 configuration file. Next comes two bytes telling the SENtral whether to execute the "programming" read from the configuration file and at what speed to run the I2C bus. Then follows a checksum to confirm the integrity of the configuration file data, and then the configuration file data proper. Here are the first few bytes of a configuration file for the Ultimate Sensor Fusion Solution coupling the EM7180 with the MPU9250 IMU and the MS5637 barometer:
 
 
