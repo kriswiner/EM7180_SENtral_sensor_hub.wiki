@@ -1,5 +1,9 @@
 The SENtral requires a host and the host requires a program to tell it how to initialize, configure and read from the SENtral. The host side program required to get the full function from the Ultimate Sensor Fusion Solution is reposited [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/blob/master/EM7180_MPU9250%2BBMP280.ino). It is extremely well commented and most of it is self explanatory but we will look at specific portions with a fuller explanation next.
 
+**SENtral Initialization**
+
+The majority of the code lines are taken up with register specification and SENtral initialization. It is worth going through the latter in some detail.
+
 The construction of the host-side code allows the SENtral to be operated in either the pass-through or master modes. Master mode is when the SENtral manages all of the sensors and either raw, scaled or fused sensor data can be read by the host from the SENtral registers via I2C. Pass-through mode literally allows the host to pass through (or by) the SENtral and communicate directly with the sensors to get raw and scaled sensor data. In the pass through mode, there is no SENtral fusion performed but open source sensor fusion using the Madgwick or Mahony algorithms can be performed. In this mode, it is like the SENtral was not on the board. The choice of mode is made by the user in choosing either passThru = TRUE or passThru = FALSE. The other basic choice is SerialDebug = TRUE or FALSE to get lots of debug data spewed to the Serial monitor or none. Most of the code (or sketch in Arduino-speak) is identical to that required to read the [MPU9250](https://www.tindie.com/products/onehorse/mpu9250-teensy-31-add-on-shields/) motion and BMP280 or MS5637 pressure sensors. Let's take a closer look at the SENtral-specific additions.
 
       // Read SENtral device information
