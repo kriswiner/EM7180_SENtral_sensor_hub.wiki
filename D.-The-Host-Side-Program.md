@@ -2,17 +2,17 @@ The SENtral requires a host and the host requires a program to tell it how to in
 
 The construction of the host-side code allows the SENtral to be operated in either the pass-through or master modes. Master mode is when the SENtral manages all of the sensors and either raw, scaled or fused sensor data can be read by the host from the SENtral registers via I2C. Pass-through mode literally allows the host to pass through (or by) the SENtral and communicate directly with the sensors to get raw and scaled sensor data. In the pass through mode, there is no SENtral fusion performed but open source sensor fusion using the Madgwick or Mahony algorithms can be performed. In this mode, it is like the SENtral was not on the board. The choice of mode is made by the user in choosing either passThru = TRUE or passThru = FALSE. The other basic choice is SerialDebug = TRUE or FALSE to get lots of debug data spewed to the Serial monitor or none. Most of the code (or sketch in Arduino-speak) is identical to that required to read the MPU9250 motion and BMP280 or MS5637 pressure sensors. Let's take a closer look at the SENtral-specific additions.
 
-  `// Read SENtral device information`
-       `uint16_t ROM1 = readByte(EM7180_ADDRESS, EM7180_ROMVersion1);`
-       `uint16_t ROM2 = readByte(EM7180_ADDRESS, EM7180_ROMVersion2);`
-      `Serial.print("EM7180 ROM Version: 0x"); Serial.print(ROM1, HEX); Serial.println(ROM2, HEX); Serial.println("Should be: 0xE609");`
-      `uint16_t RAM1 = readByte(EM7180_ADDRESS, EM7180_RAMVersion1);`
-      `uint16_t RAM2 = readByte(EM7180_ADDRESS, EM7180_RAMVersion2);`
-      `Serial.print("EM7180 RAM Version: 0x"); Serial.print(RAM1); Serial.println(RAM2);`
-      `uint8_t PID = readByte(EM7180_ADDRESS, EM7180_ProductID);`
-      `Serial.print("EM7180 ProductID: 0x"); Serial.print(PID, HEX); Serial.println(" Should be: 0x80");`
-      `uint8_t RID = readByte(EM7180_ADDRESS, EM7180_RevisionID);`
-      `Serial.print("EM7180 RevisionID: 0x"); Serial.print(RID, HEX); Serial.println(" Should be: 0x02");`
+      // Read SENtral device information
+      uint16_t ROM1 = readByte(EM7180_ADDRESS, EM7180_ROMVersion1);
+      uint16_t ROM2 = readByte(EM7180_ADDRESS, EM7180_ROMVersion2);
+      Serial.print("EM7180 ROM Version: 0x"); Serial.print(ROM1, HEX); Serial.println(ROM2, HEX); Serial.println("Should be: 0xE609");
+      uint16_t RAM1 = readByte(EM7180_ADDRESS, EM7180_RAMVersion1);
+      uint16_t RAM2 = readByte(EM7180_ADDRESS, EM7180_RAMVersion2);
+      Serial.print("EM7180 RAM Version: 0x"); Serial.print(RAM1); Serial.println(RAM2);
+      uint8_t PID = readByte(EM7180_ADDRESS, EM7180_ProductID);
+      Serial.print("EM7180 ProductID: 0x"); Serial.print(PID, HEX); Serial.println(" Should be: 0x80");
+      uint8_t RID = readByte(EM7180_ADDRESS, EM7180_RevisionID);
+      Serial.print("EM7180 RevisionID: 0x"); Serial.print(RID, HEX); Serial.println(" Should be: 0x02");
 
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
