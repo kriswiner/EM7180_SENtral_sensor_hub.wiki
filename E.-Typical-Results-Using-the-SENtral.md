@@ -1,13 +1,30 @@
-By now we have covered almost everything a user will need to know to use the EM7180 well. The last step is to hook it up to a microcontroller and get data out. I recommend the [Teensy](www.pjrc.com/teensy) 3.2 designed by Paul Stoffregen, which is a small, [inexpensive](http://store.oshpark.com/products/teensy-3-1) board (hence the name Teensy) sporting an ARM Cortex M4 K20 Freescale processor with a lot of peripherals. The unique aspect of the Teensy is it can easily be programmed using an Arduino-like IDE. Here is how the Ultimate Sensor Fusion Solution can be interfaced with he Teensy 3.1:
+By now we have covered almost everything a user will need to know to use the EM7180 well. The last step is to hook it up to a microcontroller and get data out. While any micrcontroller from an Arduino Uno to a Rasberry Pi will do, I recommend the [Teensy](www.pjrc.com/teensy) 3.2 designed by Paul Stoffregen, which is a small, [inexpensive ($17)](http://store.oshpark.com/products/teensy-3-1) board (hence the name Teensy) sporting an ARM Cortex M4 Freescale K20 Kinetis processor with lots of peripherals. The unique aspect of the Teensy is it can easily be programmed using an Arduino-like IDE. Here is how simply the Ultimate Sensor Fusion Solution can be interfaced with the Teensy 3.1:
 
 ![Teensy set up](https://cloud.githubusercontent.com/assets/6698410/12072258/c5f2d298-b08a-11e5-83ec-52011832a03c.JPG)
 
-We have soldered machine pin headers onto the Ultimate Sensor Fusion Solution board for easy breadboard mounting. The GND and 3V3 output power from the Teensy powers the board, and the I2C port on Teensy pins 16 and 17 is connected to SDA/SCL of the board. Thta's all that is needed to get data out. One could also connect the SENtral interrupt pin to any other Teensy GPIO to tell the Teensy when new SENtral data is ready to be read. In the sketch discussed in the previous section the Teensy simply reads the SENtral data at regular (relatively long) intervals and outputs the results to the serial monitor.
+We have soldered machine pin headers onto the Ultimate Sensor Fusion Solution board for easy breadboard mounting. The GND and 3V3 output power from the Teensy powers the board, and the I2C port on Teensy pins 16/17 is connected to SCL/SDA of the board. That's all that is needed to get data out. One could also connect the SENtral interrupt pin to any other Teensy GPIO to tell the Teensy when new SENtral data is ready to be read. In the sketch discussed in the previous section, the Teensy simply reads the SENtral data at regular (relatively long) intervals and outputs the results to the serial monitor.
+
+**EM7180 Results**
 
 Here is what such results should look like upon power on:
 
 ![typical output](https://cloud.githubusercontent.com/assets/6698410/12072261/e4bf0188-b08a-11e5-9ae9-c6b0c06a1dd0.jpg)
 
+First there is a simple I2C scanner function which identifies the EM7180 as an I2C device with address 0x28. The ROM and RAN versions of the EM7180 are read as well as the product ID and revision ID. The RAM version will return 0x00 if there is no configuration file loaded onto the EEPROM. 
+
+Next the feature flags report which additional sensors are on the board. Actually, the SENtral reports if drivers for these senors have been included in the configuration file. Without the drivers the SENtral cannot act as master to the sensors even if they are present on the master I2C bus. 
+
+Next the parameter transfer process is used to first check the full-scale ranges of the accel, gyro, and magnetometer and then modify them as desired.
+
+The SENtral reports that after initialization there are new accel, gyro, mag, and quaternion data ready to be read. This is exactly what one wants to see, since it indicates the SENtral is properly reading all of the motion sensors and that the sensor fusion engine is operating. he EM7180 sensor status = 0 means there is no error detected and the SENtral is operating in the normal mode. 
+
+The actual sensor sample rates are printed to the serial monitor next. There are no surprises since we asked for rates that are accessible. 
+
+The first data output is incomplete. There is no magnetometer or pressure sensor data. This is because the accel/gyro are sampled at 200 Hz and the mag and barometer at lower rates. So the first report will include only the accel and gyro. The subsequent data will have all sensors reporting and the quaternions too. The quaternions from both the SENtral (Hardware) and open-source Madgwick sensor fusion algorithm (Software) are used to derive the Euler angles, which are printed as yaw, pitch, and roll. 
+
+It take a few seconds for the software fusion solution to asymptote to a stable value. This is especially true without the warm start when the dynamic calibration of the sensors has to begin from scratch. Once the SENtral is working the dynamic calibration can help to achieve impressive orientation accuracy. This is accomplished by moving the device in a figure eight motion to allow the magnetometer [response surface](https://github.com/kriswiner/MPU-6050/wiki/Simple-and-Effective-Magnetometer-Calibration) to be spherized. Also leaving the device motionless to allow the accel and gyro sensors a chance to calibrate. The warm start feature captures these calibrations so the device can start out already nearly fully calibrated from power on. With the sensors properly calibrated, how accurate of an absolute orientation solution can one expect?
+
+**EM7180 Accuracy**
 
 We will discuss the results from simple tests anyone can perform at home using the SENtral reference board and a host microcontroller running the program we just discussed. The great thing about such simple tests is that they can be performed in just a few minutes with any sensor fusion solution, including the one in your smart phone, and you can see rather quickly the value provided by the Ultimate Sensor Fusion Solution compared to everything else out there.
 
