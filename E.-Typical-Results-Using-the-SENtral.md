@@ -1,5 +1,14 @@
 By now we have covered almost everything a user will need to know to use the EM7180 well. he last step is to hook it up to a microcontroller and get data out. I recommend the [Teensy](www.pjrc.com/teensy) 3.2 designed by Paul Stoffregen, which is a small, [inexpensive](http://store.oshpark.com/products/teensy-3-1) board (hence the name Teensy) sporting an ARM Cortex M4 K20 Freescale processor with a lot of peripherals. The unique aspect of the Teensy is it can easily be programmed using an Arduino-like IDE. Here is how the Ultimate Sensor Fusion Solution can be interfaced with he Teensy 3.1:
 
+![Teensy set up](https://cloud.githubusercontent.com/assets/6698410/12072258/c5f2d298-b08a-11e5-83ec-52011832a03c.JPG)
+
+We have soldered machine pin headers onto the Ultimate Sensor Fusion Solution board for easy breadboard mounting. The GND and 3V3 output power from the Teensy powers the board, and the I2C port on Teensy pins 16 and 17 is connected to SDA/SCL of the board. Thta's all that is needed to get data out. One could also connect the SENtral interrupt pin to any other Teensy GPIO to tell the Teensy when new SENtral data is ready to be read. In the sketch discussed in the previous section the Teensy simply reads the SENtral data at regular (relatively long) intervals and outputs the results to the serial monitor.
+
+Here is what such results should look like upon power on:
+
+
+
+
 We will discuss the results from simple tests anyone can perform at home using the SENtral reference board and a host microcontroller running the program we just discussed. The great thing about such simple tests is that they can be performed in just a few minutes with any sensor fusion solution, including the one in your smart phone, and you can see rather quickly the value provided by the Ultimate Sensor Fusion Solution compared to everything else out there.
 
 ![Test results](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2015-12-03T05:03:27.742Z-EM7180MPU9250Test.jpg.2560x2560_q85.png)
