@@ -183,7 +183,7 @@ The last section of this code simply reverses the parameter transfer process to 
 
 Then the parameter transfer process is used to read the full-scale ranges again to confirm.
 
-The reason this somewhat clunky parameter transfer process is necessary for the full-scale ranges, but not for the user specification of the sample data rate, is because the full-scale range was not expected to be changed by the user (think cellphone). And there are a lot of variables that can be changed by the user using this process but were expected to be good enough for the default use case. Most users (and use cases) will never need to make changes beyond the full-scale range and a few others (warm start also uses parameter transfer). But is is useful to know that for some particular use cases, the SENtral can be somewhat tailored to optimize performance.
+The reason this somewhat clunky parameter transfer process is necessary for the full-scale ranges, but not for the user specification of the sample data rate, is because the full-scale range was not expected to be changed by the user (think cellphone). And there are a lot of variables that can be changed by the user using this process but were expected to be good enough for the default use case. Most users (and use cases) will never need to make changes beyond the full-scale range and a few others (warm start also uses parameter transfer). But it is useful to know that for some particular use cases, the SENtral algorithms can be somewhat tailored to optimize performance.
 
 The last section of code in what might be considered SENtral initialization simply checks the status of algorithms and sensors to detect possible anomalies.
 
