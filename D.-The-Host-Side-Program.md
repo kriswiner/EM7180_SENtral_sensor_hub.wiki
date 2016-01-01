@@ -253,7 +253,6 @@ After all this initialization the actual data reading might seem anti-climactic.
      }
   
      // Handle errors ToDo
-  
      }
  
      // if no errors, see if new data is ready
@@ -310,6 +309,7 @@ The last item of data is the pressure sensor, which is pressure in mBar (really 
 
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
+
 
 From the data sheet, the quaternion data produced by the SENtral sensor fusion engine can be read by the host according to the following table:
 
