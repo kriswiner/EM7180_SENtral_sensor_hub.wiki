@@ -337,7 +337,7 @@ The function reads sixteen bytes starting with the address 0x00, defined in the 
        union {    
        uint32_t ui32;    
        float f;    
-     } u;     
+       } u;     
 
        u.ui32 =     (((uint32_t)buf[0]) +    
                (((uint32_t)buf[1]) <<  8) +    
