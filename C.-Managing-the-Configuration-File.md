@@ -36,3 +36,21 @@ The method shown below to construct the calibration matrices works for any arbit
 
 The first step is to choose a direction for North. In this example, North will be assigned to point along the +y-direction of the accelerometer, in this case toward the top of the board. This choice is arbitrary and the accel x-axis could just as easily be chosen. Knowing the desired direction of North, the relative sensor axes orientation, and the orientation of the device package on the pcb, we can construct the SENtral calibration matrices. Let us start with the gyro.
 
+The general prescription to calculate the sensor calibration matrices is to solve the matrix equation for each sensor
+
+![general matrix](https://cloud.githubusercontent.com/assets/6698410/12069214/0566f024-afd9-11e5-8f60-261a7fe45afa.jpg)
+
+where the 3 x 3 calibration matrix allows the sensor responses on the sensor x-, y-, and z-axes to be transformed into responses along the North, East, and Down directions of the SENtral. We have chosen the top of the board to be the North direction. So for the gyro, the sensor y-axis points along the North direction, the sensor x-axis point along the East direction, and the sensor z-axis points along the –Down (Up) direction. Thus we have the result:
+
+N = Gy, E = Gx, D = -Gz 
+
+or in matrix form, the gyro calibration matrix that converts x, y, z sensor data into N, E, D data is by the usual rules of matrix math simply:
+
+
+This is the calibration matrix requested for the gyro (and accel and mag, in their turn) when using the SENtral toolkit to construct the configuration file that tells the SENtral which sensors to expect, how to address them, which interrupts belong to which sensor, and in what relative orientation the sensor axes will be.
+
+The same procedure is followed to obtain the accelerometer calibration matrix, and since the sensing axes of the gyro and accel have the same relative orientation, one might expect their calibration matrices to be the same. However, they are not. This is because of the convention concerning gravity. Even though gravity acts downward, by convention an accelerometer will read +1 g along the z-axis when the z-axis is pointing up. In other words, we need to invert the calibration matrix such that the entries are always the inverse (multiplied by -1) of the gyro calibration matrix.
+
+Lastly, it is clear that the magnetometer +x-axis is pointing in the defined North direction, the –y axis in the East direction, and the +z-axis is pointing down. Therefore, the corresponding calibration matrix for the magnetometer is:
+
+This simple procedure to calculate the calibration matrices must be performed for every new design where the orientation of a previously used sensor on the pcb has been changed, where the choice of which direction will be defined as North has been changed, and/or where a new sensor with different relative sensor axes orientation has been chosen for an application.
