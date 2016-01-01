@@ -60,7 +60,7 @@ After all of the sensors have been detected, the SENtral status register is read
 
 The next portion of the code initializes the SENtral, configures the individual sensors, sets up the host interrupt, and places the SENtral in normal run (master) mode.
 
-    // Set up the SENtral as sensor bus in normal operating mode
+    // Set up the SENtral as sensor hub in normal operating mode
     if(!passThru) {
     // Enter EM7180 initialized state
     writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x00); // set SENtral in initialized state to configure registers
@@ -80,7 +80,7 @@ The next portion of the code initializes the SENtral, configures the individual 
     // writeByte(EM7180_ADDRESS, EM7180_TempRate, 0x19);  // set enable bit and set rate to 25 Hz
 
     // Configure operating mode
-    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x00); // read scale sensor data
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x00); // read scaled sensor data
     // Enable interrupt to host upon certain events
     // choose host interrupts when any sensor updated (0x40), new gyro data (0x20), new accel data (0x10),
     // new mag data (0x08), quaternions updated (0x04), an error occurs (0x02), or the SENtral needs to be reset(0x01)
@@ -89,6 +89,9 @@ The next portion of the code initializes the SENtral, configures the individual 
     writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x01); // set SENtral in normal run mode
 
 
+This is where it gets a little complicated. First of all, we can set the low-pass filter rates of the accel and gyro. The byte corresponds to the variable DLPF_CFG described in the MPU9250 [register map](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Register-Map.pdf) on pages 13 and 15. The bandwidths of the gyro and accel can be varied independently from 5 Hz to 250 (gyro) or 460 (accel) Hz. Both the accel and gyro sample rates are entered as the desired rate divided by ten expressed as hexadecimal. So the desired accel (and gyro) rates in this case are 200 Hz, divided by 10 is 20 and expressed in hexadecimal is 0x14. The magnetometer sample rate is entered directly as hexadecimal so here we are asking for mag data at 100 Hz = 0x64. The quaternion update rate can be as high as the gyro rate or can be chosen to be an integer divisor of the gyro rate. So in this case we have set the gyro rate at 200 Hz and the quaternion divisor is 2 so the quaternion update rate is 100 Hz. 
+
+Lastly we can set the barometer update rate to 25 Hz but since both the MS5637 and BMP280 barometers have to perform a conversion to read raw temperature and then another conversion to read raw pressure, and because both raw temperature and pressure reads are required to produce on absolute pressure measuremnt, we enter 0x32 = 50 Hz to obtain absolute pressure readings at the desired 25 Hz rate. The extra bit 0x80 is a flag telling the SENtral that we want sensor data from other than accel/gyro, and mag. Whew!
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
