@@ -17,6 +17,18 @@ The construction of the host-side code allows the SENtral to be operated in eith
 
 This bit of code is simply reading the SENtral device information we showed in the last section on the configuration file. The ROM version, RAM version, Product and Revision IDs of the SENtral device are read from the SENtral and displayed on the serial monitor. This is an excellent test to see if the host communication with SENtral is working correctly.
 
+The next bit of code checks which sensors are connected to the SENtral.
+
+    // Check which sensors can be detected by the EM7180
+    uint8_t featureflag = readByte(EM7180_ADDRESS, EM7180_FeatureFlags);
+    if(featureflag & 0x01)  Serial.println("A barometer is installed");
+    if(featureflag & 0x02)  Serial.println("A humidity sensor is installed");
+    if(featureflag & 0x04)  Serial.println("A temperature sensor is installed");
+    if(featureflag & 0x08)  Serial.println("A custom sensor is installed");
+    if(featureflag & 0x10)  Serial.println("A second custom sensor is installed");
+    if(featureflag & 0x20)  Serial.println("A third custom sensor is installed");
+
+The SENtral requires an accelerometer. gyro, and magnetometer to function properly. And it may also have a barometer, thermometer, and up to three other custom sensors such as humidity, proximity, ambient light, etc sensors. You might ask what use is a humidity or proximity sensor for absolute orientation. Well. the SENtral is a general processor with enough spare capacity to both manage other sensors whil still providing its core absolute orientation functions and also provide new syntheses of the data. For example, wouldn't it be wonderful if the proximity and ambient light sensors ([VL6180X](http://www.st.com/web/catalog/mmc/FM132/CL2136/SC1934/PF260441), for example) could provide fused data to detect complicated gesture recognition in a very small package? We are working on it!
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
