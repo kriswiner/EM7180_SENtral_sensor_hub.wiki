@@ -46,6 +46,7 @@ N = Gy, E = Gx, D = -Gz
 
 or in matrix form, the gyro calibration matrix that converts x, y, z sensor data into N, E, D data is by the usual rules of matrix math simply:
 
+![gyro cal matrix](https://cloud.githubusercontent.com/assets/6698410/12069260/a33101cc-afda-11e5-8b68-a63c9c981cac.jpg)
 
 This is the calibration matrix requested for the gyro (and accel and mag, in their turn) when using the SENtral toolkit to construct the configuration file that tells the SENtral which sensors to expect, how to address them, which interrupts belong to which sensor, and in what relative orientation the sensor axes will be.
 
