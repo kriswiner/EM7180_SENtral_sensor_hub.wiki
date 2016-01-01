@@ -181,6 +181,47 @@ Then the parameter transfer process is used to read the full-scale ranges again 
 
 The reason this somewhat clunky parameter transfer process is necessary for the full-scale ranges, but not for the user specification of the sample data rate, is because the full-scale range was not expected to be changed by the user (think cellphone). And there are a lot of variables that can be changed by the user using this process but were expected to be good enough for the default use case. Most users (and use cases) will never need to make changes beyond the full-scale range and a few others (warm start also uses parameter transfer). But is is useful to know that for some particular use cases, the SENtral can be somewhat tailored to optimize performance.
 
+The last section of code in what might be considered SENtral initialization simply checks the status of algorithms and sensors to detect possible anomalies.
+
+      // Read EM7180 status
+      uint8_t runStatus = readByte(EM7180_ADDRESS, EM7180_RunStatus);
+      if(runStatus & 0x01) Serial.println(" EM7180 run status = normal mode");
+      uint8_t algoStatus = readByte(EM7180_ADDRESS, EM7180_AlgorithmStatus);
+      if(algoStatus & 0x01) Serial.println(" EM7180 standby status");
+      if(algoStatus & 0x02) Serial.println(" EM7180 algorithm slow");
+      if(algoStatus & 0x04) Serial.println(" EM7180 in stillness mode");
+      if(algoStatus & 0x08) Serial.println(" EM7180 mag calibration completed");
+      if(algoStatus & 0x10) Serial.println(" EM7180 magnetic anomaly detected");
+      if(algoStatus & 0x20) Serial.println(" EM7180 unreliable sensor data");
+      uint8_t passthruStatus = readByte(EM7180_ADDRESS, EM7180_PassThruStatus);
+      if(passthruStatus & 0x01) Serial.print(" EM7180 in passthru mode!");
+      uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus);
+      if(eventStatus & 0x01) Serial.println(" EM7180 CPU reset");
+      if(eventStatus & 0x02) Serial.println(" EM7180 Error");
+      if(eventStatus & 0x04) Serial.println(" EM7180 new quaternion result");
+      if(eventStatus & 0x08) Serial.println(" EM7180 new mag result");
+      if(eventStatus & 0x10) Serial.println(" EM7180 new accel result");
+      if(eventStatus & 0x20) Serial.println(" EM7180 new gyro result"); 
+  
+      delay(1000); // give some time to read the screen
+  
+      // Check sensor status
+      uint8_t sensorStatus = readByte(EM7180_ADDRESS, EM7180_SensorStatus);
+      Serial.print(" EM7180 sensor status = "); Serial.println(sensorStatus);
+      if(sensorStatus & 0x01) Serial.print("Magnetometer not acknowledging!");
+      if(sensorStatus & 0x02) Serial.print("Accelerometer not acknowledging!");
+      if(sensorStatus & 0x04) Serial.print("Gyro not acknowledging!");
+      if(sensorStatus & 0x10) Serial.print("Magnetometer ID not recognized!");
+      if(sensorStatus & 0x20) Serial.print("Accelerometer ID not recognized!");
+      if(sensorStatus & 0x40) Serial.print("Gyro ID not recognized!");
+  
+      Serial.print("Actual MagRate = "); Serial.print(readByte(EM7180_ADDRESS, EM7180_ActualMagRate)); Serial.println(" Hz"); 
+      Serial.print("Actual AccelRate = "); Serial.print(10*readByte(EM7180_ADDRESS, EM7180_ActualAccelRate)); Serial.println(" Hz"); 
+      Serial.print("Actual GyroRate = "); Serial.print(10*readByte(EM7180_ADDRESS, EM7180_ActualGyroRate)); Serial.println(" Hz"); 
+      Serial.print("Actual BaroRate = "); Serial.print(readByte(EM7180_ADDRESS, EM7180_ActualBaroRate)); Serial.println(" Hz"); 
+      //  Serial.print("Actual TempRate = "); Serial.print(readByte(EM7180_ADDRESS, EM7180_ActualTempRate)); Serial.println(" Hz"); 
+
+This check of algorithm status should return the run status (normal mode) and whether there has been detected some anomalous condition (magnetic anomaly, unreliable sensor data, etc). The event status register should show that new sensor data and quauternion results are available. This is a good sign the SENtral is functioning normally after the configuration and initialization just concluded. The sensor status register will detect if one or more sensors is not acknowledging or there is an I2C address error. Finally, the actual sensor data rates used by the SENtral are read and output. This might seem superfluous since the user has already specified the desired rates. Yes, but the desired rate might not always be available and the SENtral will choose the next lower rate if an unavailable rate is desired. So this check simply confirms the actual rate the SENtral will use to sample sensor data.
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
