@@ -1,6 +1,6 @@
 There is already a lot of information about the SENtral available on the web. 
 
-Perhaps the best place to start is the www/emdeveloper.com site. The Library link has a collection of documents including the EM7180 datasheet, register map, and application notes to help you get the most out of this sensor fusion hub or  motion co-processor. The www.emdeveloper.com site also hosts a forum (registration required) where you can have you detailed technical questions answered by experts. 
+Perhaps the best place to start is the www.emdeveloper.com site. The Library link has a collection of documents including the EM7180 datasheet, register map, and application notes to help you get the most out of this sensor fusion hub or  motion co-processor. The www.emdeveloper.com site also hosts a forum (registration required) where you can have you detailed technical questions answered by experts. 
 
 There is an EM Microelectronics [page](http://www.emmicroelectronic.com/products/sensor-fusion-sensor-interface/sensor-fusion/em7180-sentral) devoted to the SENtral motion co-processor.
 
