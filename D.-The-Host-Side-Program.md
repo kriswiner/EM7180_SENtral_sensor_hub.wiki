@@ -15,6 +15,9 @@ The construction of the host-side code allows the SENtral to be operated in eith
       Serial.print("EM7180 RevisionID: 0x"); Serial.print(RID, HEX); Serial.println(" Should be: 0x02");
 
 
+This bit of code is simply reading the SENtral device information we showed in the last section on the configuration file. The ROM version, RAM version, Product and Revision IDs of the SENtral device are read from the SENtral and displayed on the serial monitor. This is an excellent test to see if the host communication with SENtral is working correctly.
+
+
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
 From the data sheet, the quaternion data produced by the SENtral sensor fusion engine can be read by the host according to the following table:
