@@ -228,7 +228,7 @@ The last section of code in what might be considered SENtral initialization simp
 This check of algorithm status should return the run status (normal mode) and whether there has been detected some anomalous condition (magnetic anomaly, unreliable sensor data, etc). The event status register should show that new sensor data and quaternion results are available. This is a good sign the SENtral is functioning normally after the configuration and initialization just concluded. The sensor status register will detect if one or more sensors is not acknowledging or there is an I2C address error. Finally, the actual sensor data rates used by the SENtral are read and output. This might seem superfluous since the user has already specified the desired rates. Yes, but the desired rate might not always be available and the SENtral will choose the next lower rate if an unavailable rate is desired. So this check simply confirms the actual rate the SENtral will use to sample sensor data.
 
 **Retrieval of data from the SENtral**
-\
+
 After all this initialization the actual data reading might seem anti-climactic. The data read functions are very similar to those used in the pass-through mode except that the functions involve reading SENtral registers instead of those from the individual sensors as in the usual case. Here is the data read section for the master mode:
 
      if(!passThru) {
@@ -300,6 +300,13 @@ After all this initialization the actual data reading might seem anti-climactic.
     }
    
     }
+
+The first check is the event status register, which allows error detection if bit 1 is set, and shows which sensor has data ready. Assuming no error is detected, the event status is checked to determine which type of data is ready to be read. If one or more data types is ready to be read, the raw counts are returned and have to be scaled in order to provide the correct scaled outputs. The scale factors are: 16 g/32768 = 0.000488 g/count for the accelerometer data, 5000 dps/32768 = 0.153 dps/count for the gyro, and 1000 microTesla/32768 = 0.305 Gauss/count. Check the datasheet page 27 which shows how the 16 data bits are scaled by the SENtral. Note that no matter what full-scale range the user specifies, the output data will always use this same scaling whn in the master mode. This is not true of the pass-through mode, where the scaling is a function of the user's choice of full-scale range.
+
+After the scaled data is read, the quaternions (or Euler angles if so chosen) are read. We will discuss how the four bytes per quaternion are converted to a floating point number between 0 and 1 below. The quaternions can be used to construct the Euler angles and it is convenient to output quaternions from the SENtral to compare directly with the quaternions that result from performing Madgwick or Mahony open-source sensor fusion on the SENtral provided scaled sensor data.
+
+The last item of data is the pressure sensor, which is pressure in mBar (really the pressure offset from the 1013.25 mBar 1 Atmosphere standard) and the temperature in degrees Centigrade.
+
 
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
