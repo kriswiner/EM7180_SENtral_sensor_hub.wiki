@@ -225,7 +225,82 @@ The last section of code in what might be considered SENtral initialization simp
       Serial.print("Actual BaroRate = "); Serial.print(readByte(EM7180_ADDRESS, EM7180_ActualBaroRate)); Serial.println(" Hz"); 
       //  Serial.print("Actual TempRate = "); Serial.print(readByte(EM7180_ADDRESS, EM7180_ActualTempRate)); Serial.println(" Hz"); 
 
-This check of algorithm status should return the run status (normal mode) and whether there has been detected some anomalous condition (magnetic anomaly, unreliable sensor data, etc). The event status register should show that new sensor data and quauternion results are available. This is a good sign the SENtral is functioning normally after the configuration and initialization just concluded. The sensor status register will detect if one or more sensors is not acknowledging or there is an I2C address error. Finally, the actual sensor data rates used by the SENtral are read and output. This might seem superfluous since the user has already specified the desired rates. Yes, but the desired rate might not always be available and the SENtral will choose the next lower rate if an unavailable rate is desired. So this check simply confirms the actual rate the SENtral will use to sample sensor data.
+This check of algorithm status should return the run status (normal mode) and whether there has been detected some anomalous condition (magnetic anomaly, unreliable sensor data, etc). The event status register should show that new sensor data and quaternion results are available. This is a good sign the SENtral is functioning normally after the configuration and initialization just concluded. The sensor status register will detect if one or more sensors is not acknowledging or there is an I2C address error. Finally, the actual sensor data rates used by the SENtral are read and output. This might seem superfluous since the user has already specified the desired rates. Yes, but the desired rate might not always be available and the SENtral will choose the next lower rate if an unavailable rate is desired. So this check simply confirms the actual rate the SENtral will use to sample sensor data.
+
+**Retrieval of data from the SENtral**
+\
+After all this initialization the actual data reading might seem anti-climactic. The data read functions are very similar to those used in the pass-through mode except that the functions involve reading SENtral registers instead of those from the individual sensors as in the usual case. Here is the data read section for the master mode:
+
+     if(!passThru) {
+    
+     // Check event status register, way to chech data ready by polling rather than interrupt
+     uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
+  
+     // Check for errors
+     if(eventStatus & 0x02) { // error detected, what is it?
+  
+     uint8_t errorStatus = readByte(EM7180_ADDRESS, EM7180_ErrorRegister);
+     if(!errorStatus) {
+     Serial.print(" EM7180 sensor status = "); Serial.println(errorStatus);
+     if(errorStatus == 0x11) Serial.print("Magnetometer failure!");
+     if(errorStatus == 0x12) Serial.print("Accelerometer failure!");
+     if(errorStatus == 0x14) Serial.print("Gyro failure!");
+     if(errorStatus == 0x21) Serial.print("Magnetometer initialization failure!");
+     if(errorStatus == 0x22) Serial.print("Accelerometer initialization failure!");
+     if(errorStatus == 0x24) Serial.print("Gyro initialization failure!");
+     if(errorStatus == 0x30) Serial.print("Math error!");
+     if(errorStatus == 0x80) Serial.print("Invalid sample rate!");
+     }
+  
+     // Handle errors ToDo
+  
+     }
+ 
+     // if no errors, see if new data is ready
+     if(eventStatus & 0x10) { // new acceleration data available
+     readSENtralAccelData(accelCount);
+  
+    // Now we'll calculate the accleration value into actual g's
+    ax = (float)accelCount[0]*0.000488;  // get actual g value
+    ay = (float)accelCount[1]*0.000488;    
+    az = (float)accelCount[2]*0.000488;  
+    }
+  
+    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x20) { // new gyro data available
+    readSENtralGyroData(gyroCount);
+  
+    // Now we'll calculate the gyro value into actual dps's
+    gx = (float)gyroCount[0]*0.153;  // get actual dps value
+    gy = (float)gyroCount[1]*0.153;    
+    gz = (float)gyroCount[2]*0.153;  
+    }
+
+    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x08) { // new mag data available
+    readSENtralMagData(magCount);
+  
+    // Now we'll calculate the mag value into actual G's
+    mx = (float)magCount[0]*0.305176;  // get actual G value
+    my = (float)magCount[1]*0.305176;    
+    mz = (float)magCount[2]*0.305176;  
+    }
+   
+    //   if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x04) { // new quaternion data available
+    readSENtralQuatData(Quat); 
+    //   }
+
+    // get MS5637 pressure
+    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x40) { // new baro data available
+    //   Serial.println("new Baro data!");
+    rawPressure = readSENtralBaroData();
+    pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
+
+    // get MS5637 temperature
+    rawTemperature = readSENtralTempData();  
+    temperature = (float) rawTemperature*0.01;  // temperature in degrees C
+    }
+   
+    }
+
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
