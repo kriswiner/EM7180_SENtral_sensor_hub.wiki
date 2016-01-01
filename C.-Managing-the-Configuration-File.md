@@ -59,3 +59,5 @@ Lastly, it is clear that the magnetometer +x-axis is pointing in the defined Nor
 ![mag calibration file](https://cloud.githubusercontent.com/assets/6698410/12069266/b3802440-afda-11e5-84a4-8beb0720f045.jpg)
 
 This simple procedure to calculate the calibration matrices must be performed for every new design where the orientation of a previously used sensor on the pcb has been changed, where the choice of which direction will be defined as North has been changed, and/or where a new sensor with different relative sensor axes orientation has been chosen for an application.
+
+The last topic we will cover here is the procedure for writing a configuration file to the EEPROM.
