@@ -1,4 +1,4 @@
-By now we have covered almost everything a user will need to know to use the EM7180 well. he last step is to hook it up to a microcontroller and get data out. I recommend the [Teensy](www.pjrc.com/teensy) 3.2 designed by Paul Stoffregen, which is a small, [inexpensive](http://store.oshpark.com/products/teensy-3-1) board (hence the name Teensy) sporting an ARM Cortex M4 K20 Freescale processor with a lot of peripherals. The unique aspect of the Teensy is it can easily be programmed using an Arduino-like IDE. Here is how the Ultimate Sensor Fusion Solution can be interfaced with he Teensy 3.1:
+By now we have covered almost everything a user will need to know to use the EM7180 well. The last step is to hook it up to a microcontroller and get data out. I recommend the [Teensy](www.pjrc.com/teensy) 3.2 designed by Paul Stoffregen, which is a small, [inexpensive](http://store.oshpark.com/products/teensy-3-1) board (hence the name Teensy) sporting an ARM Cortex M4 K20 Freescale processor with a lot of peripherals. The unique aspect of the Teensy is it can easily be programmed using an Arduino-like IDE. Here is how the Ultimate Sensor Fusion Solution can be interfaced with he Teensy 3.1:
 
 ![Teensy set up](https://cloud.githubusercontent.com/assets/6698410/12072258/c5f2d298-b08a-11e5-83ec-52011832a03c.JPG)
 
@@ -6,7 +6,7 @@ We have soldered machine pin headers onto the Ultimate Sensor Fusion Solution bo
 
 Here is what such results should look like upon power on:
 
-
+![typical output](https://cloud.githubusercontent.com/assets/6698410/12072261/e4bf0188-b08a-11e5-9ae9-c6b0c06a1dd0.jpg)
 
 
 We will discuss the results from simple tests anyone can perform at home using the SENtral reference board and a host microcontroller running the program we just discussed. The great thing about such simple tests is that they can be performed in just a few minutes with any sensor fusion solution, including the one in your smart phone, and you can see rather quickly the value provided by the Ultimate Sensor Fusion Solution compared to everything else out there.
