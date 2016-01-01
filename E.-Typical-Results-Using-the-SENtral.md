@@ -10,7 +10,7 @@ Here is what such results should look like upon power on:
 
 ![typical output](https://cloud.githubusercontent.com/assets/6698410/12072261/e4bf0188-b08a-11e5-9ae9-c6b0c06a1dd0.jpg)
 
-First there is a simple I2C scanner function which identifies the EM7180 as an I2C device with address 0x28. The ROM and RAN versions of the EM7180 are read as well as the product ID and revision ID. The RAM version will return 0x00 if there is no configuration file loaded onto the EEPROM. 
+First there is a simple I2C scanner function which identifies the EM7180 as an I2C device with address 0x28. The ROM and RAM versions of the EM7180 are read as well as the product ID and revision ID. The RAM version will return 0x00 if there is no configuration file loaded onto the EEPROM. 
 
 Next the feature flags report which additional sensors are on the board. Actually, the SENtral reports if drivers for these senors have been included in the configuration file. Without the drivers the SENtral cannot act as master to the sensors even if they are present on the master I2C bus. 
 
