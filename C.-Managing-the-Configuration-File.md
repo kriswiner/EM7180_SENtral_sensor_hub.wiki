@@ -50,7 +50,7 @@ or in matrix form, the gyro calibration matrix that converts x, y, z sensor data
 
 This is the calibration matrix requested for the gyro (and accel and mag, in their turn) when using the SENtral toolkit to construct the configuration file that tells the SENtral which sensors to expect, how to address them, which interrupts belong to which sensor, and in what relative orientation the sensor axes will be.
 
-The same procedure is followed to obtain the accelerometer calibration matrix, and since the sensing axes of the gyro and accel have the same relative orientation, one might expect their calibration matrices to be the same. However, they are not. This is because of the convention concerning gravity. Even though gravity acts downward, by convention an accelerometer will read +1 g along the z-axis when the z-axis is pointing up. In other words, we need to invert the calibration matrix such that the entries are always the inverse (multiplied by -1) of the gyro calibration matrix:
+The same procedure is followed to obtain the accelerometer calibration matrix, and since the sensing axes of the gyro and accel have the same relative orientation, one might expect their calibration matrices to be the same. However, they are not. This is because of the convention concerning gravity. Even though gravity acts downward, by convention an accelerometer will read +1 g along the z-axis when the z-axis is pointing up. In other words, we need to invert the calibration matrix such that the entries are (almost) always the inverse (multiplied by -1) of the gyro calibration matrix:
 
 ![accel calibration matrix](https://cloud.githubusercontent.com/assets/6698410/12069264/adc23732-afda-11e5-88c8-7fc5b1aa4f15.jpg)
 
