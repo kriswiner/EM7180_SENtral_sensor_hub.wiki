@@ -28,7 +28,35 @@ The next bit of code checks which sensors are connected to the SENtral.
     if(featureflag & 0x10)  Serial.println("A second custom sensor is installed");
     if(featureflag & 0x20)  Serial.println("A third custom sensor is installed");
 
-The SENtral requires an accelerometer. gyro, and magnetometer to function properly. And it may also have a barometer, thermometer, and up to three other custom sensors such as humidity, proximity, ambient light, etc sensors. You might ask what use is a humidity or proximity sensor for absolute orientation. Well. the SENtral is a general processor with enough spare capacity to both manage other sensors whil still providing its core absolute orientation functions and also provide new syntheses of the data. For example, wouldn't it be wonderful if the proximity and ambient light sensors ([VL6180X](http://www.st.com/web/catalog/mmc/FM132/CL2136/SC1934/PF260441), for example) could provide fused data to detect complicated gesture recognition in a very small package? We are working on it!
+The SENtral requires an accelerometer. gyro, and magnetometer to function properly. And it may also have a barometer, thermometer, humidity sensor and up to three other custom sensors such as proximity and ambient light sensors. You might ask what use is a humidity or proximity sensor for absolute orientation. Well, the SENtral is a general processor with enough spare capacity to both manage other sensors while still providing its core absolute orientation functions and also provide new syntheses of the data. For example, we have combined the accelerometer data with the pressure data to provide drift-stabilized altitude estimation. Maybe there are other data syntheses that could be equally useful. Wouldn't it be wonderful if the proximity and ambient light sensors ([VL6180X](http://www.st.com/web/catalog/mmc/FM132/CL2136/SC1934/PF260441), for example) could provide fused data to detect complicated gesture recognition in a very small package? We are working on it!
+
+Next, EEPROM detection and the reading of the configuration file are managed:
+
+    // Check SENtral status, make sure EEPROM upload of firmware was accomplished
+    byte STAT = (readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x01);
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x01)  Serial.println("EEPROM detected on the sensor bus!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x02)  Serial.println("EEPROM uploaded config file!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x04)  Serial.println("EEPROM CRC incorrect!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x08)  Serial.println("EM7180 in initialized state!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x10)  Serial.println("No EEPROM detected!");
+    int count = 0;
+    while(!STAT) {
+    writeByte(EM7180_ADDRESS, EM7180_ResetRequest, 0x01);
+    delay(500);  
+    count++;  
+    STAT = (readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x01);
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x01)  Serial.println("EEPROM detected on the sensor bus!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x02)  Serial.println("EEPROM uploaded config file!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x04)  Serial.println("EEPROM CRC incorrect!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x08)  Serial.println("EM7180 in initialized state!");
+    if(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x10)  Serial.println("No EEPROM detected!");
+    if(count > 10) break;
+    }
+  
+    if(!(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x04))  Serial.println("EEPROM upload successful!");
+    delay(1000); // give some time to read the screen
+
+After all of the sensors have been detected, the SENtral status register is read in a loop until the EEPROM has been detected. Then the configuration file is read, the checksum is calculated which confirms the successful configuration upload. At this point, the SENtral is ready to process data. 
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
