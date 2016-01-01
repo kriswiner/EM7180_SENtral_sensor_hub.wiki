@@ -175,7 +175,7 @@ The section starts by sending a parameter request to read parameter 74, algorith
 
 Next the stillness mode is disabled. This is one of many variables accessible to the (sophisticated) user to configure the SENtral sensor fusion to better match the intended application. In this case, the stillness mode is turned off because it will shut down one or more sensors if lack of motion is detected to save power. This is fine if the device is being worn, or in a car, for example, but for a UAV or any flying vehicle it can be disastrous, which is why it is turned off in this example.
 
-The last section of this code simple reverses the parameter transfer process to write desired full-scale ranges to the same parameters in effect over-riding the default full-scale range selection with those specified by the user using these functions:
+The last section of this code simply reverses the parameter transfer process to write desired full-scale ranges to the same parameters in effect over-riding the default full-scale range selection with those specified by the user using these functions:
 
     //Write desired sensor full scale ranges to the EM7180
     EM7180_set_mag_acc_FS (0x3E8, 0x08); // 1000 uT, 8 g
