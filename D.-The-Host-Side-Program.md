@@ -93,6 +93,95 @@ This is where it gets a little complicated. First of all, we can set the low-pas
 
 Lastly we can set the barometer update rate to 25 Hz but since both the MS5637 and BMP280 barometers have to perform a conversion to read raw temperature and then another conversion to read raw pressure, and because both raw temperature and pressure reads are required to produce on absolute pressure measurement, we enter 0x32 = 50 Hz to obtain absolute pressure readings at the desired 25 Hz rate. The extra bit 0x80 is a flag telling the SENtral that we want sensor data from other than accel/gyro, and mag. Whew!
 
+The AlgorithmControl register allows the choice of wither scaled or raw sensor data to be read from the SENtral in addition to quaternions or Euler angles. Finally the SENtral is placed in the normal (or master) run mode.
+
+The next section of code is optional but illustrates a very useful functionality of the EM7180. it is called parameter transfer and it is described in some detail in the EM7180 datasheet. The idea is that there is a set of register reserved for writing from and reading to the host that reside on the SENtral and provide a means for the host to read data normally available only internally to the SENtral and a means for the host to write data to the SENtral beyond that provisioned for by dedicated registers. The way to think about this parameter transfer space is as a set of private registers that can be used to additionally configure the SENtral beyond those nominally available as public, dedicated registers in the register map. Going through the setting of the full-scale ranges will illustrate how we can make use of the parameter transfer.
+
+    // EM7180 parameter adjustments
+    Serial.println("Beginning Parameter Adjustments");
+  
+    // Read sensor default FS values from parameter space
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x4A); // Request to read parameter 74
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x80); // Request parameter transfer process
+    byte param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    while(!(param_xfer==0x4A)) {
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    }
+    param[0] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte0);
+    param[1] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte1);
+    param[2] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte2);
+    param[3] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte3);
+    EM7180_mag_fs = ((int16_t)(param[1]<<8) | param[0]);
+    EM7180_acc_fs = ((int16_t)(param[3]<<8) | param[2]);
+    Serial.print("Magnetometer Default Full Scale Range: +/-"); Serial.print(EM7180_mag_fs); Serial.println("uT");
+    Serial.print("Accelerometer Default Full Scale Range: +/-"); Serial.print(EM7180_acc_fs); Serial.println("g");
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x4B); // Request to read  parameter 75
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    while(!(param_xfer==0x4B)) {
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    }
+    param[0] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte0);
+    param[1] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte1);
+    param[2] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte2);
+    param[3] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte3);
+    EM7180_gyro_fs = ((int16_t)(param[1]<<8) | param[0]);
+    Serial.print("Gyroscope Default Full Scale Range: +/-"); Serial.print(EM7180_gyro_fs); Serial.println("dps");
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x00); //End parameter transfer
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x00); // re-enable algorithm
+  
+    //Disable stillness mode
+    EM7180_set_integer_param (0x49, 0x00);
+  
+    //Write desired sensor full scale ranges to the EM7180
+    EM7180_set_mag_acc_FS (0x3E8, 0x08); // 1000 uT, 8 g
+    EM7180_set_gyro_FS (0x7D0); // 2000 dps
+  
+    // Read sensor new FS values from parameter space
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x4A); // Request to read  parameter 74
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x80); // Request parameter transfer process
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    while(!(param_xfer==0x4A)) {
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    }
+    param[0] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte0);
+    param[1] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte1);
+    param[2] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte2);
+    param[3] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte3);
+    EM7180_mag_fs = ((int16_t)(param[1]<<8) | param[0]);
+    EM7180_acc_fs = ((int16_t)(param[3]<<8) | param[2]);
+    Serial.print("Magnetometer New Full Scale Range: +/-"); Serial.print(EM7180_mag_fs); Serial.println("uT");
+    Serial.print("Accelerometer New Full Scale Range: +/-"); Serial.print(EM7180_acc_fs); Serial.println("g");
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x4B); // Request to read  parameter 75
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    while(!(param_xfer==0x4B)) {
+    param_xfer = readByte(EM7180_ADDRESS, EM7180_ParamAcknowledge);
+    }
+    param[0] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte0);
+    param[1] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte1);
+    param[2] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte2);
+    param[3] = readByte(EM7180_ADDRESS, EM7180_SavedParamByte3);
+    EM7180_gyro_fs = ((int16_t)(param[1]<<8) | param[0]);
+    Serial.print("Gyroscope New Full Scale Range: +/-"); Serial.print(EM7180_gyro_fs); Serial.println("dps");
+    writeByte(EM7180_ADDRESS, EM7180_ParamRequest, 0x00); //End parameter transfer
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x00); // re-enable algorithm
+
+
+First, you have to know that the full-scale range data for the accel/gyro/mag can be found in registers available for user reading via the parameter transfer process (see page 35 of the data sheet). These are parameters 74 and 75, each made up of two 2-byte registers worth of data. That's just how the private parameters are designed.
+The section starts by sending a parameter request to read parameter 74, algorithm control is placed in parameter transfer mode, and the parameter transfer variable is tested until confirmation that parameter 74 transfer has been complete. At this point there are four bytes corresponding to parameter 74 available to the host. The four bytes are parsed to reconstruct the default magnetometer and accelerometer full-scale ranges, which are then printed to the serial monitor. The same procedure is used to read the four bytes corresponding to parameter 75, which contains the gyro full-scale range. 
+
+Next the stillness mode is disabled. This is one of many variables accessible to the (sophisticated) user to configure the SENtral sensor fusion to better match the intended application. In this case, the stillness mode is turned off because it will shut down one or more sensors if lack of motion is detected to save power. This is fine if the device is being worn, or in a car, for example, but for a UAV or any flying vehicle it can be disastrous, which is why it is turned off in this example.
+
+The last section of this code simple reverses the parameter transfer process to write desired full-scale ranges to the same parameters in effect over-riding the default full-scale range selection with those specified by the user using these functions:
+
+    //Write desired sensor full scale ranges to the EM7180
+    EM7180_set_mag_acc_FS (0x3E8, 0x08); // 1000 uT, 8 g
+    EM7180_set_gyro_FS (0x7D0); // 2000 dps
+
+Then the parameter transfer process is used to read the full-scale ranges again to confirm.
+
+The reason this somewhat clunky parameter transfer process is necessary for the full-scale ranges, but not for the user specification of the sample data rate, is because the full-scale range was not expected to be changed by the user (think cellphone). And there are a lot of variables that can be changed by the user using this process but were expected to be good enough for the default use case. Most users (and use cases) will never need to make changes beyond the full-scale range and a few others (warm start also uses parameter transfer). But is is useful to know that for some particular use cases, the SENtral can be somewhat tailored to optimize performance.
+
+
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
 From the data sheet, the quaternion data produced by the SENtral sensor fusion engine can be read by the host according to the following table:
