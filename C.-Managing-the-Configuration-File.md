@@ -12,7 +12,7 @@ we see that the configuration file format is a series of bytes corresponding to 
 
 ![USFS config file](https://cloud.githubusercontent.com/assets/6698410/12068729/b005d5d8-afc8-11e5-9cec-f5ab46f04e5c.jpg)
 
-You can see the first two bytes correspond to the magic bytes 0x2A and 0x65, as they should. The next byte tell the SENtral to execute the EEPROM instructions after uploading (0x00), and the fourth byte (0x12) contains the SENtral ROM version 0xE69 via bit 4 (confirmed by SENtral I2C register read) and tells the SENtral that the speed of the I2C bus is 400 kbits/s via bit 1. 
+You can see the first two bytes correspond to the magic bytes 0x2A and 0x65, as they should. The next byte tells the SENtral to execute the EEPROM instructions after uploading (0x00), and the fourth byte (0x12) contains the SENtral ROM version 0xE69 via bit 4 (confirmed by SENtral I2C register read) and tells the SENtral that the speed of the I2C bus is 400 kbits/s via bit 1. 
 
 When the SENtral is powered on, it reads the configuration file from the EEPROM automatically and it is possible to confirm the ROM and RAM versions from SENtral register reads by the host:
 
