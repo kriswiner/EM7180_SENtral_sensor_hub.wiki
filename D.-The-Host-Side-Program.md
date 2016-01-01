@@ -56,7 +56,38 @@ Next, EEPROM detection and the reading of the configuration file are managed:
     if(!(readByte(EM7180_ADDRESS, EM7180_SentralStatus) & 0x04))  Serial.println("EEPROM upload successful!");
     delay(1000); // give some time to read the screen
 
-After all of the sensors have been detected, the SENtral status register is read in a loop until the EEPROM has been detected. Then the configuration file is read, the checksum is calculated which confirms the successful configuration upload. At this point, the SENtral is ready to process data. 
+After all of the sensors have been detected, the SENtral status register is read in a loop until the EEPROM has been detected. Then the configuration file is read, the checksum is calculated which confirms the successful configuration upload. At this point, the SENtral is ready to process data. Notice that there is provision for error detection and reporting in case the EEPROM is not detected, or the checksum is incorrect, etc. This is a general feature of this host-side program, that it provides maximal information when available.
+
+The next portion of the code initializes the SENtral, configures the individual sensors, sets up the host interrupt, and places the SENtral in normal run mode.// Set up the SENtral as sensor bus in normal operating mode
+
+    if(!passThru) {
+    // Enter EM7180 initialized state
+    writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x00); // set SENtral in initialized state to configure registers
+    writeByte(EM7180_ADDRESS, EM7180_PassThruControl, 0x00); // make sure pass through mode is off
+    writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x01); // Force initialize
+    writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x00); // set SENtral in initialized state to configure registers
+    
+    //Setup LPF bandwidth (BEFORE setting ODR's)
+    writeByte(EM7180_ADDRESS, EM7180_ACC_LPF_BW, 0x03); // 41Hz
+    writeByte(EM7180_ADDRESS, EM7180_GYRO_LPF_BW, 0x03); // 41Hz
+    // Set accel/gyro/mage desired ODR rates
+    writeByte(EM7180_ADDRESS, EM7180_QRateDivisor, 0x02); // 100 Hz
+    writeByte(EM7180_ADDRESS, EM7180_MagRate, 0x64); // 100 Hz
+    writeByte(EM7180_ADDRESS, EM7180_AccelRate, 0x14); // 200/10 Hz
+    writeByte(EM7180_ADDRESS, EM7180_GyroRate, 0x14); // 200/10 Hz
+    writeByte(EM7180_ADDRESS, EM7180_BaroRate, 0x80 | 0x32);  // set enable bit and set Baro rate to 25 Hz
+    // writeByte(EM7180_ADDRESS, EM7180_TempRate, 0x19);  // set enable bit and set rate to 25 Hz
+
+    // Configure operating mode
+    writeByte(EM7180_ADDRESS, EM7180_AlgorithmControl, 0x00); // read scale sensor data
+    // Enable interrupt to host upon certain events
+    // choose host interrupts when any sensor updated (0x40), new gyro data (0x20), new accel data (0x10),
+    // new mag data (0x08), quaternions updated (0x04), an error occurs (0x02), or the SENtral needs to be reset(0x01)
+    writeByte(EM7180_ADDRESS, EM7180_EnableEvents, 0x07);
+    // Enable EM7180 run mode
+    writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x01); // set SENtral in normal run mode
+
+
 
 **Construction of a Floating Point Quaternion from the EM718X Quaternion Register Data**
 
