@@ -54,7 +54,7 @@ The same procedure is followed to obtain the accelerometer calibration matrix, a
 
 ![accel calibration matrix](https://cloud.githubusercontent.com/assets/6698410/12069264/adc23732-afda-11e5-88c8-7fc5b1aa4f15.jpg)
 
-Lastly, it is clear that the magnetometer +x-axis is pointing in the defined North direction, the –y axis in the East direction, and the +z-axis is pointing down. Therefore, the corresponding calibration matrix for the magnetometer is:
+Lastly, it is clear that the magnetometer +x-axis is pointing in the defined North direction, the y axis in the East direction, and the +z-axis is pointing down. Therefore, the corresponding calibration matrix for the magnetometer is:
 
 ![mag calibration file](https://cloud.githubusercontent.com/assets/6698410/12069266/b3802440-afda-11e5-84a4-8beb0720f045.jpg)
 
