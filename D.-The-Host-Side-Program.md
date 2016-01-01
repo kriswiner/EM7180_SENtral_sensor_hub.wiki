@@ -71,7 +71,7 @@ The next portion of the code initializes the SENtral, configures the individual 
     //Setup LPF bandwidth (BEFORE setting ODR's)
     writeByte(EM7180_ADDRESS, EM7180_ACC_LPF_BW, 0x03); // 41Hz
     writeByte(EM7180_ADDRESS, EM7180_GYRO_LPF_BW, 0x03); // 41Hz
-    // Set accel/gyro/mage desired ODR rates
+    // Set accel/gyro/mag desired ODR rates
     writeByte(EM7180_ADDRESS, EM7180_QRateDivisor, 0x02); // 100 Hz
     writeByte(EM7180_ADDRESS, EM7180_MagRate, 0x64); // 100 Hz
     writeByte(EM7180_ADDRESS, EM7180_AccelRate, 0x14); // 200/10 Hz
