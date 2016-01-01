@@ -58,8 +58,9 @@ Next, EEPROM detection and the reading of the configuration file are managed:
 
 After all of the sensors have been detected, the SENtral status register is read in a loop until the EEPROM has been detected. Then the configuration file is read, the checksum is calculated which confirms the successful configuration upload. At this point, the SENtral is ready to process data. Notice that there is provision for error detection and reporting in case the EEPROM is not detected, or the checksum is incorrect, etc. This is a general feature of this host-side program, that it provides maximal information when available.
 
-The next portion of the code initializes the SENtral, configures the individual sensors, sets up the host interrupt, and places the SENtral in normal run mode.// Set up the SENtral as sensor bus in normal operating mode
+The next portion of the code initializes the SENtral, configures the individual sensors, sets up the host interrupt, and places the SENtral in normal run (master) mode.
 
+    // Set up the SENtral as sensor bus in normal operating mode
     if(!passThru) {
     // Enter EM7180 initialized state
     writeByte(EM7180_ADDRESS, EM7180_HostControl, 0x00); // set SENtral in initialized state to configure registers
