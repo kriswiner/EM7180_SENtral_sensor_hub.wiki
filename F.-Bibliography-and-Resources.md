@@ -12,4 +12,4 @@ There is this github [repository](https://github.com/kriswiner/EM7180_SENtral_se
 
 There is this github [repository](https://github.com/kriswiner/MPU-6050/wiki/Hardware-Sensor-Fusion-Solutions) with sensor and sensor fusion test data and comparisons between different hardware sensor fusion engines including the SENtral.
 
-And lastly for comments and questions about this wiki, or about the SENtral and how to use it, please contact me at onehorse@earthlink.net.
+And lastly, for comments and questions about this wiki, or about the SENtral and how to use it, please contact me at onehorse@earthlink.net.
