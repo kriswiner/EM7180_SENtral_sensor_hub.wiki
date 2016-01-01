@@ -29,7 +29,7 @@ If one simply constructs a 32 bit integer from the four bytes and recasts the re
    `{`     
      `uint8_t rawData[16];  // x/y/z quaternion register data stored here`    
      `// Read the sixteen raw data registers into data array`   
-     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]);    
+     `readBytes(EM7180_ADDRESS, EM7180_QX, 16, &rawData[0]);` 
      `destination[1] = uint32_reg_to_float (&rawData[0]);  // Qx`    
      `destination[2] = uint32_reg_to_float (&rawData[4]);  // Qy`   
      `destination[3] = uint32_reg_to_float (&rawData[8]);  // Qz`    
