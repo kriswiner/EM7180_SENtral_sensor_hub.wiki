@@ -227,13 +227,13 @@ The last section of code in what might be considered SENtral initialization simp
 
 This check of algorithm status should return the run status (normal mode) and whether there has been detected some anomalous condition (magnetic anomaly, unreliable sensor data, etc). The event status register should show that new sensor data and quaternion results are available. This is a good sign the SENtral is functioning normally after the configuration and initialization just concluded. The sensor status register will detect if one or more sensors is not acknowledging or there is an I2C address error. Finally, the actual sensor data rates used by the SENtral are read and output. This might seem superfluous since the user has already specified the desired rates. Yes, but the desired rate might not always be available and the SENtral will choose the next lower rate if an unavailable rate is desired. So this check simply confirms the actual rate the SENtral will use to sample sensor data.
 
-**Retrieval of data from the SENtral**
+**Retrieval of Data from the SENtral**
 
 After all this initialization the actual data reading might seem anti-climactic. The data read functions are very similar to those used in the pass-through mode except that the functions involve reading SENtral registers instead of those from the individual sensors as in the usual case. Here is the data read section for the master mode:
 
      if(!passThru) {
     
-     // Check event status register, way to chech data ready by polling rather than interrupt
+     // Check event status register, way to check data ready by polling rather than interrupt
      uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
   
      // Check for errors
