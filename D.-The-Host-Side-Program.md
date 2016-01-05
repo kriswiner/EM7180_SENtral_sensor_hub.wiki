@@ -97,7 +97,7 @@ This is where it gets a little complicated. First of all, we can set the low-pas
 
 Lastly we can set the barometer update rate to 25 Hz but since both the MS5637 and BMP280 barometers have to perform a conversion to read raw temperature and then another conversion to read raw pressure, and because both raw temperature and pressure reads are required to produce on absolute pressure measurement, we enter 0x32 = 50 Hz to obtain absolute pressure readings at the desired 25 Hz rate. The extra bit 0x80 is a flag telling the SENtral that we want sensor data from sensors in addition to the accel/gyro, and mag. Whew!
 
-The AlgorithmControl register allows the choice of whether scaled or raw sensor data are to be read from the SENtral in addition to quaternions or Euler angles. The host interrupt is configured to alert thehost to a series of specific events. Finally the SENtral is placed in the normal (or master) run mode.
+The AlgorithmControl register allows the choice of whether scaled or raw sensor data are to be read from the SENtral in addition to quaternions or Euler angles. The host interrupt is configured to alert the host to a series of specific events. Finally the SENtral is placed in the normal (or master) run mode.
 
 The next section of code is optional but illustrates a very useful functionality of the EM7180. It is called parameter transfer and it is described in some detail in the EM7180 datasheet. The idea is that there is a set of registers reserved for writing from and reading to the host that reside on the SENtral and provide a means for the host to read data normally available only internally to the SENtral and a means for the host to write data to the SENtral beyond that provisioned for by dedicated registers. The way to think about this parameter transfer space is as a set of private registers that can be used to additionally configure the SENtral beyond those nominally available as public, dedicated registers in the register map. Going through the setting of the full-scale ranges will illustrate how we can make use of the parameter transfer.
 
@@ -259,7 +259,7 @@ After all this initialization the actual data reading might seem anti-climactic.
      if(eventStatus & 0x10) { // new acceleration data available
      readSENtralAccelData(accelCount);
   
-    // Now we'll calculate the accleration value into actual g's
+    // Now we'll calculate the acceleration value into actual g's
     ax = (float)accelCount[0]*0.000488;  // get actual g value
     ay = (float)accelCount[1]*0.000488;    
     az = (float)accelCount[2]*0.000488;  
@@ -361,7 +361,7 @@ where the quaternions Qx, Qy, Qz, Qw are the outputs from the SENtral in the NED
 
 The atan2 function produces values between –pi and +pi. In order to have the heading behave like a compass and report from 0 to 360 degrees, translate by (add) 2pi whenever the heading result is negative (<0) before converting to degrees. 
 
-Verify that the SENtral is configured properly by confirming that the heading varies between 0° – 360°. (i.e. it matches what you would expect on a compass) and increases in the clockwise direction. Also that the pitch increases when pitching upward and the range is ±180°., and that the roll increases when rolling clockwise and the range is ±90°. 
+Verify that the SENtral is configured properly by confirming that the heading varies between 0° – 360°. (_i.e._ it matches what you would expect on a compass) and increases in the clockwise direction. Also that the pitch increases when pitching upward and the range is ±180°, and that the roll increases when rolling clockwise and the range is ±90°. 
 
-Lastly, since magnetic North and True North can deviate depending on the magnetic declination, some consideration of this effect can produce a more accurate absolute orientation. For example, the magnetic declination was 13 degrees 40 minutes East in San Francisco on 9/18/2015, meaning one has to subtract 13.7 degrees from the heading to get True North. It is better to do this before the addition of 2pi in the above translation test to avoid large discontinuities in heading.
+Lastly, since magnetic North and True North can deviate depending on the magnetic declination, some consideration of this effect can produce a more accurate absolute orientation. For example, the magnetic declination was 13 degrees 40 minutes East in San Francisco on 9/18/2015, meaning one has to add 13.7 degrees to the heading to get True North. It is better to do this before the addition of 2pi in the above translation test to avoid large discontinuities in heading.
 
