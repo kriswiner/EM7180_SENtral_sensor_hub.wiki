@@ -12,7 +12,7 @@ Here is what such results should look like upon power on:
 
 First there is a simple I2C scanner function which identifies the EM7180 as an I2C device with address 0x28. The ROM and RAM versions of the EM7180 are read as well as the product ID and revision ID. The RAM version will return 0x00 if there is no configuration file loaded onto the EEPROM. 
 
-Next the feature flags report which additional sensors are on the board. Actually, the SENtral reports if drivers for these senors have been included in the configuration file. Without the drivers the SENtral cannot act as master to the sensors even if they are present on the master I2C bus. 
+Next the feature flags report which additional sensors are on the board. Actually, the SENtral reports if drivers for these sensors have been included in the configuration file. Without the drivers the SENtral cannot act as master to the sensors even if they are present on the master I2C bus. 
 
 Next the parameter transfer process is used to first check the full-scale ranges of the accel, gyro, and magnetometer and then modify them as desired.
 
