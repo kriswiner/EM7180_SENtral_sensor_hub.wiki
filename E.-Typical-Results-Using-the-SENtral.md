@@ -8,7 +8,7 @@ We have soldered machine pin headers onto the Ultimate Sensor Fusion Solution bo
 
 Here is what such results should look like upon power on:
 
-![typical output](https://cloud.githubusercontent.com/assets/6698410/12072261/e4bf0188-b08a-11e5-9ae9-c6b0c06a1dd0.jpg)
+![typical output](https://cloud.githubusercontent.com/assets/6698410/12698236/665ec872-c74c-11e5-81a0-e35a1fdb5e20.jpg)
 
 First there is a simple I2C scanner function which identifies the EM7180 as an I2C device with address 0x28. The ROM and RAM versions of the EM7180 are read as well as the product ID and revision ID. The RAM version will return 0x00 if there is no configuration file loaded onto the EEPROM. 
 
@@ -20,9 +20,11 @@ The SENtral reports that after initialization there are new accel, gyro, mag, an
 
 The actual sensor sample rates are printed to the serial monitor next. There are no surprises since we asked for rates that are accessible. 
 
-The first data output is incomplete. There is no magnetometer or pressure sensor data. This is because the accel/gyro are sampled at 200 Hz and the mag and barometer at lower rates. So the first report will include only the accel and gyro. The subsequent data will have all sensors reporting and the quaternions too. The quaternions from both the SENtral (Hardware) and open-source Madgwick sensor fusion algorithm (Software) are used to derive the Euler angles, which are printed as yaw, pitch, and roll. The rate output is the rate of software sensor fusion.
+The data shows all sensors reporting and the quaternions too. The quaternions from both the SENtral (Hardware) and open-source Madgwick sensor fusion algorithm (Software) are used to derive the Euler angles, which are printed as yaw, pitch, and roll. 
 
-It take a few seconds for the software fusion solution to asymptote to a stable value. This is especially true without the warm start when the dynamic calibration of the sensors has to begin from scratch. Once the SENtral is working the dynamic calibration can help to achieve impressive orientation accuracy. This is accomplished by moving the device in a figure eight motion to allow the magnetometer [response surface](https://github.com/kriswiner/MPU-6050/wiki/Simple-and-Effective-Magnetometer-Calibration) to be spherized. Also leaving the device motionless to allow the accel and gyro sensors a chance to calibrate. The warm start feature captures these calibrations so the device can start out already nearly fully calibrated from power on. With the sensors properly calibrated, how accurate of an absolute orientation solution can one expect?
+The rate reported is the time between Madgwick algorithm calls which serves as the time integration variable in the algorithm. The first rate reported is low because it reflects the first time the algorithm is called. Subsequent rates are well above 1 kHz, determined mostly by the processor speed. The SENtral register reads introduce almost no latency in the software sensor fusion.
+
+It take a few seconds for the software fusion solution to asymptote to a stable value.The rate output is the rate of software sensor fusion.  This is especially true without the warm start when the dynamic calibration of the sensors has to begin from scratch. Once the SENtral is working the dynamic calibration can help to achieve impressive orientation accuracy. This is accomplished by moving the device in a figure eight motion to allow the magnetometer [response surface](https://github.com/kriswiner/MPU-6050/wiki/Simple-and-Effective-Magnetometer-Calibration) to be spherized. Also leaving the device motionless to allow the accel and gyro sensors a chance to calibrate. The warm start feature captures these calibrations so the device can start out already nearly fully calibrated from power on. With the sensors properly calibrated, how accurate of an absolute orientation solution can one expect?
 
 **EM7180 Accuracy**
 
