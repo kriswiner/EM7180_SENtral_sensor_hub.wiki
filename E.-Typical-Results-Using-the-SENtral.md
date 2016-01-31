@@ -44,7 +44,9 @@ Repeating the same simple right-angle turning test with the LSM9DS0 reference de
 
 ![LSM9DS0 Warm Start Test](https://cloud.githubusercontent.com/assets/6698410/12699779/4cbabfee-c77d-11e5-9fb5-2d5ac71ee2d5.jpg)
 
-Notice that we have taken advantage of the warm start capability and, again, the SENtral orientation estimate is stable after just 17 seconds from power on. The same simple-minded right-angle turning test gives reproducible results after 360-degree turns, stable output, and overall looks pretty good. But looks aren't everything! The average turn detected was 90.3 degrees with a standard deviation of 7.0 degrees. Ouch!
+Notice that we have taken advantage of the warm start capability and, again, the SENtral orientation estimate is stable after just 17 seconds from power on. The same simple-minded right-angle turning test gives reproducible results after 360-degree turns, stable output, and overall looks pretty good. But looks can be deceiving! The average turn detected was 90.3 degrees with a standard deviation of 7.0 degrees. Ouch!
+
+You can see the reason for this lackluster performance by examining the difference between the top two stair step positions, one near 210 and one near 310. Yes, this is closer to 100 degrees difference and means that for some orientations the magnetometer and/or accelerometer is not as accurate as we would wish.
 
 Sensor fusion alone cannot save a jittery or biased data stream. The value of the SENtral is the dynamic calibration, magnetic anomaly detection, and low-power, fast sensor data fusion off-loaded from the host. But the input data stream matters, and here we see a pretty good reason why.
 
