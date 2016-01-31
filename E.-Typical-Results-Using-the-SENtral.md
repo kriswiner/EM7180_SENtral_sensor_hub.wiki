@@ -38,7 +38,17 @@ Take a look at the plot above. I am plotting yaw, pitch, and roll in absolute de
 
 ![warm start](https://cloud.githubusercontent.com/assets/6698410/12532536/49725fd4-c1cb-11e5-871d-ead9b510d1d1.jpg)
 
-**Is it sensor or sensor-fusion quality that matters?** Partly to answer this question again we designed an EM7180+LSM9DS0 reference board using the same basic design principles as discussed here.
+**Is it sensor or sensor-fusion quality that matters?** Partly to answer this question again we designed an EM7180+LSM9DS0 reference board using the same basic design principles as discussed [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/wiki/B.-SENtral-Reference-Design). In fact, the design is identical except that we replaced the MPU9250 with the LSM9DS0. It's as close a comparison as we could make it, and the results of testing are revealing.
+
+Repeating the same simple right-angle turning test with the LSM9DS0 reference design produced the following results:
+
+![LSM9DS0 Warm Start Test](https://cloud.githubusercontent.com/assets/6698410/12699779/4cbabfee-c77d-11e5-9fb5-2d5ac71ee2d5.jpg)
+
+Notice that we have taken advantage of the warm start capability and, again, the SENtral orientation estimate is stable after just 17 seconds from power on. This time can be reduced significantly simply by removing about ten seconds of delay built in for the user to be able to look at the screen during sensor initialization and configuration. In any case, the same simple-minded right-angle turning test gives reproducible results after 360-degree turns, stable output, and overall looks pretty good. But looks aren't everything! The average turn detected was 90.3 degrees with a standard deviation of 7.0 degrees. Ouch!
+
+Sensor fusion alone cannot save a jittery or biased data stream. The value of the SENtral is the dynamic calibration, magnetic anomaly detection, and low-power, fast sensor data fusion off-loaded from the host. But the input data stream matters, and here we see a pretty good reason why.
+
+The EM7180 + MPU9250 produced pretty impressive results in these simple tests. The 1.8 degree standard deviation is low enough that we really need to improve the quality of the test apparatus to quantify just how good it can be.
 
 What happens when we repeat these tests using a 5-axis mill stage where we can control the actual orientation much more precisely and accurately?
 
