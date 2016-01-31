@@ -37,6 +37,9 @@ Take a look at the plot above. I am plotting yaw, pitch, and roll in absolute de
  The [warm start](https://github.com/kriswiner/Teensy_Flight_Controller/tree/master/WarmStart) capability allows you to calibrate the EM7180 once, store the results onto the on-board EEPROM, and subsequently start with the sensors fully calibrated (for similar environmental conditions) from the get go. The plot below shows the absolute heading (North == 0) output from the EM7180 as a function of time from power on. Notice there is no 80 second calibration step in the plot. The sensor bias calibration is taken from that stored in the EEPROM and the heading starts with proper calibration 17 seconds after the serial port is opened during which time the sensors are initialized and configured. The plot shows the results from three test runs separated by either several minutes in one case or one hour in another. This shows that the results maintain the two degree heading accuracy even without start up calibration. Two degree heading accuracy with no further calibration every time. What other sensor fusion solution can make the same claim?
 
 ![warm start](https://cloud.githubusercontent.com/assets/6698410/12532536/49725fd4-c1cb-11e5-871d-ead9b510d1d1.jpg)
-What happens when we repeat this test using a 5-axis mill stage where we can control the actual orientation much more precisely and accurately?
+
+**Is it sensor or sensor-fusion quality that matters?** Partly to answer this question again we designed an EM7180+LSM9DS0 reference board using the same basic design principles as discussed here.
+
+What happens when we repeat these tests using a 5-axis mill stage where we can control the actual orientation much more precisely and accurately?
 
 More to come...
