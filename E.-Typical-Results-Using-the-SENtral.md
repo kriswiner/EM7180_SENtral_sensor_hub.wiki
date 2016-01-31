@@ -38,7 +38,7 @@ Take a look at the plot above. I am plotting yaw, pitch, and roll in absolute de
 
 ![warm start](https://cloud.githubusercontent.com/assets/6698410/12532536/49725fd4-c1cb-11e5-871d-ead9b510d1d1.jpg)
 
-**Is it sensor or sensor-fusion quality that matters?** Partly to answer this question again we designed an EM7180+LSM9DS0 reference board using the same basic design principles as discussed [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/wiki/B.-SENtral-Reference-Design). In fact, the design is identical except that we replaced the MPU9250 with the LSM9DS0. It's as close a comparison as we could make it, and the results of testing are revealing.
+**Is it sensor data or sensor fusion quality that matters?** Yes, but to answer this question better we designed an EM7180+LSM9DS0 reference board using the same basic design principles as discussed [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/wiki/B.-SENtral-Reference-Design). In fact, the design is identical except that we replaced the MPU9250 with the LSM9DS0. It's as close a comparison as we could make it, and the results of testing are revealing.
 
 Repeating the same simple right-angle turning test with the LSM9DS0 reference design produced the following results:
 
