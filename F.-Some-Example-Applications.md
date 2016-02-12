@@ -2,7 +2,7 @@ What good is a superior capability if there are no applications that really make
 
 Here we will take a look at some ways the EM7180 sensor fusion solution is being used in real applications. Maybe you'll get some ideas about how you might use it!
 
-First up is a custom Teensy (Kinetis MK20)-based flight controller using the EM7180 + MPU9250 for inertial navigation.
+First up is a 1 sq. inch custom Teensy (Kinetis MK20)-based flight controller using the EM7180 + MPU9250 for inertial navigation.
 
 Here's the top of the board:
 
