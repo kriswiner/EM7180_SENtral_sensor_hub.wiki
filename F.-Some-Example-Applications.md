@@ -2,7 +2,7 @@ What good is a superior capability if there are no applications that really make
 
 Here we will take a look at some ways the EM7180 sensor fusion solution is being used in real applications. Maybe you'll get some ideas about how you might use it!
 
-First up is a 1 sq. inch custom Teensy (Kinetis MK20)-based flight controller using the EM7180 + MPU9250 for inertial navigation.
+First up is a 1 sq. inch custom Teensy (Kinetis MK20)-based flight controller for UAVs using the EM7180 + MPU9250 for inertial navigation.
 
 Here's the top of the board:
 
@@ -18,4 +18,4 @@ The top of the board has an rgb led, an EM7180 sensor hub as master to a slave M
 
 The board has I2C, SPI, UART and 5 PWM pins broken out. The ports are useful for diagnostics and to add additional sensors or radios, and the PWMs for the R/C radio and to drive brushless motors without a design change.
 
-In fact, the board is surprisingly general purpose since the motor driver and inertial navigation functions as well as the available ports for expansion allow it to serve a variety of applications. 
+In fact, the board is surprisingly general purpose since the motor driver and inertial navigation functions as well as the available ports for expansion allow it to serve a variety of applications. It would make a great robotics controller as well!
