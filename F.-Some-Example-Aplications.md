@@ -4,10 +4,18 @@ Here we will take a look at some ways the EM7180 sensor fusion solution is being
 
 First up is a custom Teensy (Kinetis MK20)-based flight controller using the EM7180 + MPU9250 for intertial navigation.
 
-Here's the top of the board showing the EM7180+MPU9250+BMP280 inertial navigation package:
+Here's the top of the board:
 
 ![Board top](https://cloud.githubusercontent.com/assets/6698410/12998628/e7cac41c-d0fa-11e5-8077-20f9dbe05e62.jpg)
 
-and the bottom of the board showing the K20 processor, separate bootloader, and power section:
+and the bottom of the board:
 
 ![board bottom](https://cloud.githubusercontent.com/assets/6698410/12998638/fdcc5d34-d0fa-11e5-91c9-c4b69495d27a.jpg)
+
+The Teensy is on the bottom along with a 5 V boost converter to provide 5 V for the R/C radio and a 3.3 V LDO to provide power to the rest of the board. In use the board will be powered by a single-cell LiPo battery. The diodes, 5 V boost converter and LDO are all sized to provide a maximum of 450 mA of current even though the draw is likely to be much less than 50 mA at all times.
+
+The top of the board has an rgb led, an EM7180 sensor hub as master to a slave MPU9250 IMU and a slave BMP280 altimeter, and brushed DC motor drive circuitry.
+
+The board has I2C, SPI, UART and 5 PWM pins broken out. The ports are useful for diagnostics and to add additional sensors or radios, and the PWMs for the R/C radio and to drive brushless motors without a design change.
+
+In fact, the board is surprisingly general purpose since the motor driver and inertial navigation functions as well as the available ports for expansion allow it to serve a variety of applications. 
