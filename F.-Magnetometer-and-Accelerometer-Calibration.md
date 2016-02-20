@@ -23,3 +23,31 @@ As described in the previous section, this part of the procedure is to “teach�
 
 ![image 2](https://cloud.githubusercontent.com/assets/6698410/13199225/649991c8-d7d4-11e5-88f1-36d3be07788c.jpg)
 
+4.	Send a “0” to skip accelerometer calibration… This will be addressed in the next section. The sketch will start regularly updating the monitor with data. Move the USFS board in the typical figure 8 motion and/or slow rotation until the heading (Hardware Yaw) data reported on the monitor accurately estimates the true heading. In the example below, the EM7180 heading estimate is 282.26 degrees E of N. When satisfied with the estimate, send a “1” over the serial interface to save the WS parameters in the I2C EEPROM.
+
+ 
+5.	Now that valid WS data is stored in the I2C EEPROM, power-cycle the Teensy/USFS module to restart it. Option “1” can now be selected to activate the Warm Start feature. It is suggested to do so and verify that the USFS board reports similar values upon restart as it did before being reset
+
+**Accelerometer Calibration**
+
+To provide optimal estimates of the pitch and roll Euler angles, it is necessary to calibrate the MPU9250’s accelerometers to compensate for scale and offset errors. This is accomplished by measuring the effect of gravity on each accelerometer while oriented orthogonal to the other two. This is done for both the parallel and anti-parallel orientations of each axis, for a total of six conditions. These six numbers are stored to the I2C EEPROM. If accelerometer calibration is active, these six numbers are transferred to the EM7180, which then calculates corrections to the internal scaling and offset parameters used to process the raw accelerometer data. So not only is the accuracy of the pitch and roll estimates improved, the raw accelerometer data reported by the EM7180 to the host MCU is corrected as well.
+
+As a practical matter, the acceleration calibration is executed six times (X,Y Z axes, parallel and anti-parallel to gravity). The calibration routine is aware which axis/condition is being measured and saves only the relevant data to the EEPROM. It is recommended that the user have an insulated fixture of some sort to hold the Teensy/USFS module steady for each of the six calibration conditions, examples of which are shown below.
+ 
+ 
+ 
+1.	Hold the Teensy/USFS module in the insulated fixture. As before, start the sketch and open a serial monitor window. It is not important if WS is active or not; however, do not select WS unless valid WS parameter data has been saved to the I2C EEPROM. When prompted, select “0” to skip application of any previous accelerometer calibration data. IT IS IMPORTANT TO NOT APPLY ANY ACCELEROMETER CALIBRATION DATA PRIOR TO COLLECTING AND STORING NEW ACCELEROMETER CALIBRATION DATA. If this point is neglected, the resulting accelerometer calibration will be erroneous.
+ 
+2.	Once the sketch is running and regularly updating the monitor with new data, align the USFS to gravity such that the two orthogonal accelerometers read less than +/-10mg. The closer the orthogonal accelerometers read to zero, the more accurate the results will be. IT SHOULD BE NOTED THAT IT IS NECESSARY FOR THE MPU9250 TO BE ABSOLUTELY STILL DURING CALIBRATION! If there are any sources of vibration present, they should be eliminated prior to calibration.
+ 
+3.	Send a “2” over the serial interface to collect the gravity data (in the screenshot above the USFS board is in the Z = +1g condition) and store it to the I2C EEPROM. Re-orient and USFS board for the remaining five conditions and collect/store the gravity data to the I2C EEPROM. The data for all six conditions can be collected and stored as the sketch continues to run. There is no need to re-start the sketch between calibration conditions.
+
+4.	Once data for all six conditions have been collected and stored, power cycle the Teensy/USFS module to reset it. This time, when prompted regarding accelerometer calibration, send a “2” over the serial interface to apply the accelerometer calibration data. Once the data is fetched from the EEPROM, it is printed on the monitor. The absolute values of the data should be nominally in the vicinity of 2048cts; the maxima should be positive and the minima should be negative. In the event that any of the calibration values differ dramatically from +/-2048, repeat steps 1 – 3 of the accelerometer calibration procedure taking care of the alignment with respect to gravity and being sure not to disturb the USFS board during data collection.
+ 
+
+ 
+5.	Once the accelerometer calibration data is applied and the sketch is running, it is suggested to go back and orient the USFS board in the six calibration orientations and verify that the indicated acceleration values are closer to +/-1g. If it is desired to repeat the accelerometer calibration, remember that it is necessary to power cycle the Teensy/USFS module and restart the sketch so that applying the accelerometer calibration is NOT selected…
+
+
+
+
