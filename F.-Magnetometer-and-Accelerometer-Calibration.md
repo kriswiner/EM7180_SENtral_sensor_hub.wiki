@@ -17,3 +17,8 @@ As described in the previous section, this part of the procedure is to “teach�
 1.	Start the Teensy/USFS module and open a serial monitor window. The test sketch will go through the initialization sequence and then stop for user input
 
 ![start up](https://cloud.githubusercontent.com/assets/6698410/13199203/9b74245c-d7d3-11e5-9324-e24e2f51f48a.jpg)
+
+2.	Send a “0” to not execute Warm Start (WS). If the WS parameters have never been saved before, sending a “1” will load corrupt random data into the EM7180 algorithm… Most likely causing it to halt execution
+3.	The serial monitor will indicate that the WS is not active and will stop again for user input regarding acceleration calibration…
+
+
