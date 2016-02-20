@@ -21,4 +21,5 @@ As described in the previous section, this part of the procedure is to “teach�
 2.	Send a “0” to not execute Warm Start (WS). If the WS parameters have never been saved before, sending a “1” will load corrupt random data into the EM7180 algorithm… Most likely causing it to halt execution
 3.	The serial monitor will indicate that the WS is not active and will stop again for user input regarding acceleration calibration…
 
+![image 2](https://cloud.githubusercontent.com/assets/6698410/13199225/649991c8-d7d4-11e5-88f1-36d3be07788c.jpg)
 
