@@ -16,12 +16,12 @@ As described in the previous section, this part of the procedure is to “teach�
 
 1.	Start the Teensy/USFS module and open a serial monitor window. The test sketch will go through the initialization sequence and then stop for user input
 
-![start up](https://cloud.githubusercontent.com/assets/6698410/13199203/9b74245c-d7d3-11e5-9324-e24e2f51f48a.jpg)
+![image 1](https://cloud.githubusercontent.com/assets/6698410/13199298/a59a18bc-d7d6-11e5-9b2d-0c3d98c50b49.jpg)
 
 2.	Send a “0” to not execute Warm Start (WS). If the WS parameters have never been saved before, sending a “1” will load corrupt random data into the EM7180 algorithm… Most likely causing it to halt execution
 3.	The serial monitor will indicate that the WS is not active and will stop again for user input regarding acceleration calibration…
 
-![image 2](https://cloud.githubusercontent.com/assets/6698410/13199225/649991c8-d7d4-11e5-88f1-36d3be07788c.jpg)
+![image 2](https://cloud.githubusercontent.com/assets/6698410/13199311/e1fecaf0-d7d6-11e5-96bf-c3a0526bea20.jpg)
 
 4.	Send a “0” to skip accelerometer calibration… This will be addressed in the next section. The sketch will start regularly updating the monitor with data. Move the USFS board in the typical figure 8 motion and/or slow rotation until the heading (Hardware Yaw) data reported on the monitor accurately estimates the true heading. In the example below, the EM7180 heading estimate is 282.26 degrees E of N. When satisfied with the estimate, send a “1” over the serial interface to save the WS parameters in the I2C EEPROM.
 
