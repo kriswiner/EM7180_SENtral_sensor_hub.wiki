@@ -38,8 +38,12 @@ As a practical matter, the acceleration calibration is executed six times (X,Y Z
  ![image 4](https://cloud.githubusercontent.com/assets/6698410/13199323/33b47a98-d7d7-11e5-96a1-6470075666f0.jpg)
 
  ![image 5](https://cloud.githubusercontent.com/assets/6698410/13199331/6716330e-d7d7-11e5-8cff-9ae5fc4366d0.jpg)
+
+ ![image 6](https://cloud.githubusercontent.com/assets/6698410/13199339/99d9736e-d7d7-11e5-9a93-9e4a9965b05e.jpg)
  
 1.	Hold the Teensy/USFS module in the insulated fixture. As before, start the sketch and open a serial monitor window. It is not important if WS is active or not; however, do not select WS unless valid WS parameter data has been saved to the I2C EEPROM. When prompted, select “0” to skip application of any previous accelerometer calibration data. IT IS IMPORTANT TO NOT APPLY ANY ACCELEROMETER CALIBRATION DATA PRIOR TO COLLECTING AND STORING NEW ACCELEROMETER CALIBRATION DATA. If this point is neglected, the resulting accelerometer calibration will be erroneous.
+
+![image 7](https://cloud.githubusercontent.com/assets/6698410/13199348/deeac8ea-d7d7-11e5-91db-3672cc5c376e.jpg)
  
 2.	Once the sketch is running and regularly updating the monitor with new data, align the USFS to gravity such that the two orthogonal accelerometers read less than +/-10mg. The closer the orthogonal accelerometers read to zero, the more accurate the results will be. IT SHOULD BE NOTED THAT IT IS NECESSARY FOR THE MPU9250 TO BE ABSOLUTELY STILL DURING CALIBRATION! If there are any sources of vibration present, they should be eliminated prior to calibration.
  
