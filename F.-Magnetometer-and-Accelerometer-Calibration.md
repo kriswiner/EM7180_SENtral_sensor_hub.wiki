@@ -46,10 +46,10 @@ As a practical matter, the acceleration calibration is executed six times (X,Y Z
 ![image 7](https://cloud.githubusercontent.com/assets/6698410/13199348/deeac8ea-d7d7-11e5-91db-3672cc5c376e.jpg)
  
 2.	Once the sketch is running and regularly updating the monitor with new data, align the USFS to gravity such that the two orthogonal accelerometers read less than +/-10mg. The closer the orthogonal accelerometers read to zero, the more accurate the results will be. IT SHOULD BE NOTED THAT IT IS NECESSARY FOR THE MPU9250 TO BE ABSOLUTELY STILL DURING CALIBRATION! If there are any sources of vibration present, they should be eliminated prior to calibration.
+
+![image 8](https://cloud.githubusercontent.com/assets/6698410/13199348/deeac8ea-d7d7-11e5-91db-3672cc5c376e.jpg)
  
 3.	Send a “2” over the serial interface to collect the gravity data (in the screenshot above the USFS board is in the Z = +1g condition) and store it to the I2C EEPROM. Re-orient and USFS board for the remaining five conditions and collect/store the gravity data to the I2C EEPROM. The data for all six conditions can be collected and stored as the sketch continues to run. There is no need to re-start the sketch between calibration conditions.
-
- ![](https://cloud.githubusercontent.com/assets/6698410/13199277/c884588e-d7d5-11e5-839e-9e2acfc2c979.jpg)
 
 4.	Once data for all six conditions have been collected and stored, power cycle the Teensy/USFS module to reset it. This time, when prompted regarding accelerometer calibration, send a “2” over the serial interface to apply the accelerometer calibration data. Once the data is fetched from the EEPROM, it is printed on the monitor. The absolute values of the data should be nominally in the vicinity of 2048cts; the maxima should be positive and the minima should be negative. In the event that any of the calibration values differ dramatically from +/-2048, repeat steps 1 – 3 of the accelerometer calibration procedure taking care of the alignment with respect to gravity and being sure not to disturb the USFS board during data collection.
 
