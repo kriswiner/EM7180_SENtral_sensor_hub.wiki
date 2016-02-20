@@ -25,6 +25,7 @@ As described in the previous section, this part of the procedure is to “teach�
 
 4.	Send a “0” to skip accelerometer calibration… This will be addressed in the next section. The sketch will start regularly updating the monitor with data. Move the USFS board in the typical figure 8 motion and/or slow rotation until the heading (Hardware Yaw) data reported on the monitor accurately estimates the true heading. In the example below, the EM7180 heading estimate is 282.26 degrees E of N. When satisfied with the estimate, send a “1” over the serial interface to save the WS parameters in the I2C EEPROM.
 
+![image 3](https://cloud.githubusercontent.com/assets/6698410/13199317/041e48ea-d7d7-11e5-8516-525d770fb1cc.jpg)
  
 5.	Now that valid WS data is stored in the I2C EEPROM, power-cycle the Teensy/USFS module to restart it. Option “1” can now be selected to activate the Warm Start feature. It is suggested to do so and verify that the USFS board reports similar values upon restart as it did before being reset
 
@@ -34,7 +35,7 @@ To provide optimal estimates of the pitch and roll Euler angles, it is necessary
 
 As a practical matter, the acceleration calibration is executed six times (X,Y Z axes, parallel and anti-parallel to gravity). The calibration routine is aware which axis/condition is being measured and saves only the relevant data to the EEPROM. It is recommended that the user have an insulated fixture of some sort to hold the Teensy/USFS module steady for each of the six calibration conditions, examples of which are shown below.
  
- 
+ ![image 4](https://cloud.githubusercontent.com/assets/6698410/13199323/33b47a98-d7d7-11e5-96a1-6470075666f0.jpg)
  
 1.	Hold the Teensy/USFS module in the insulated fixture. As before, start the sketch and open a serial monitor window. It is not important if WS is active or not; however, do not select WS unless valid WS parameter data has been saved to the I2C EEPROM. When prompted, select “0” to skip application of any previous accelerometer calibration data. IT IS IMPORTANT TO NOT APPLY ANY ACCELEROMETER CALIBRATION DATA PRIOR TO COLLECTING AND STORING NEW ACCELEROMETER CALIBRATION DATA. If this point is neglected, the resulting accelerometer calibration will be erroneous.
  
