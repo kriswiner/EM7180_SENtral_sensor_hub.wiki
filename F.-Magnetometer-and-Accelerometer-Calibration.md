@@ -15,3 +15,5 @@ A software sketch for the Teensy 3.x MCU development board and Teensyduino IDE h
 As described in the previous section, this part of the procedure is to “teach” the EM7180’s algorithm to provide accurate heading estimation and store the algorithm’s calibrated state in the I2C EEPROM. It is assumed that the user has integrated the USFS board with a Teensy 3.x MCU board and has successfully loaded the test sketch using the Teensyduino IDE. 
 
 1.	Start the Teensy/USFS module and open a serial monitor window. The test sketch will go through the initialization sequence and then stop for user input
+
+![start up](https://cloud.githubusercontent.com/assets/6698410/13199203/9b74245c-d7d3-11e5-9324-e24e2f51f48a.jpg)
