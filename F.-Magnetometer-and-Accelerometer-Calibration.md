@@ -50,7 +50,7 @@ a. Hold the Teensy/USFS module in the insulated fixture. As before, start the sk
 
 ![image 7](https://cloud.githubusercontent.com/assets/6698410/13199348/deeac8ea-d7d7-11e5-91db-3672cc5c376e.jpg)
  
-a. Once the sketch is running and regularly updating the monitor with new data, align the USFS to gravity such that the two orthogonal accelerometers read less than +/-10mg. The closer the orthogonal accelerometers read to zero, the more accurate the results will be. IT SHOULD BE NOTED THAT IT IS NECESSARY FOR THE MPU9250 TO BE ABSOLUTELY STILL DURING CALIBRATION! If there are any sources of vibration present, they should be eliminated prior to calibration.    
+b. Once the sketch is running and regularly updating the monitor with new data, align the USFS to gravity such that the two orthogonal accelerometers read less than +/-10mg. The closer the orthogonal accelerometers read to zero, the more accurate the results will be. IT SHOULD BE NOTED THAT IT IS NECESSARY FOR THE MPU9250 TO BE ABSOLUTELY STILL DURING CALIBRATION! If there are any sources of vibration present, they should be eliminated prior to calibration.    
 
 ![image 8](https://cloud.githubusercontent.com/assets/6698410/13199491/a30565a2-d7db-11e5-8513-0cc33d5564d6.jpg)
  
