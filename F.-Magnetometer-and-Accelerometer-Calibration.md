@@ -13,6 +13,7 @@ Fortunately, the EM7180 has software capabilities to:
 A software [sketch](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/tree/master/WarmStartandAccelCal) for the Teensy 3.x MCU development board and Teensyduino IDE has been developed to perform these calibration functions and store the necessary data in the same I2C EEPROM containing the EM7180 coprocessor firmware. This calibration/compensation data can be recalled and loaded into the EM7180 at startup. The remainder of this document will instruct the user on how to use these features to obtain optimal results from the USFS board.
 
 **Magnetometer Calibration and Warm Start**
+
 As described in the previous section, this part of the procedure is to “teach” the EM7180’s algorithm to provide accurate heading estimation and store the algorithm’s calibrated state in the I2C EEPROM. It is assumed that the user has integrated the USFS board with a Teensy 3.x MCU board and has successfully loaded the test sketch using the Teensyduino IDE. 
 
 1.	Start the Teensy/USFS module and open a serial monitor window. The test sketch will go through the initialization sequence and then stop for user input
