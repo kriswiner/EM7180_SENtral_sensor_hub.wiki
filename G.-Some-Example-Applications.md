@@ -30,4 +30,6 @@ The flight control navigation depends on the EM7180 quaternions again using the 
 
 **Moving away** from flight controllers, the next application is a Spelunker's Aid with the fanciful name of _Lavinia_. 
 
-Lavinia
+![](https://cloud.githubusercontent.com/assets/6698410/16780254/b671fd7a-482a-11e6-841b-c07306ceb3ab.jpg)
+
+_Lavinia_ is a 40 mm x 40 mm four-layer pcb with a 3V3 boost converter intended to allow power from two AA batteries, an EM7180 plus BMI160 combination accel/gyro and RM3100 magnetometer for absolute orientation and nRF51822 for BLE communication of the orientation to the user's smartphone. The idea is for the spelunker to wear _Lavinia_ mounted inside or on the helmet to provide real-time orientation to a hand-held smart phone in the absence of communication to the outside world. Lavinia is part practical tool and part development board since there are plenty of nRF51 GPIOs exposed on the board edge to allow addition of other sensors, etc for customization for particular use cases.
