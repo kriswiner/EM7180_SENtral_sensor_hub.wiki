@@ -2,7 +2,7 @@ What good is a superior capability if there are no applications that really make
 
 Here we will take a look at some ways the EM7180 sensor fusion solution is being used in real applications. Maybe you'll get some ideas about how you might use it!
 
-First up is a 1 sq. inch custom Teensy (Kinetis MK20)-based flight controller for UAVs using the EM7180 + MPU9250 for inertial navigation.
+**First up** is a 1 sq. inch custom Teensy (Kinetis MK20)-based flight controller for UAVs using the EM7180 + MPU9250 for inertial navigation.
 
 Here's the top of the board:
 
@@ -20,7 +20,14 @@ The board has I2C, SPI, UART and 5 PWM pins broken out. The ports are useful for
 
 In fact, the board is surprisingly general purpose since the motor driver and inertial navigation functions as well as the available ports for expansion allow it to serve a variety of applications. It would make a great robotics controller as well!
 
-What the above board lacks is embedded connectivity and the next example while similar in purpose makes up for this deficiency. It is an [ESP8266 Flight Controller](https://www.tindie.com/products/onehorse/esp8266-flight-controller/) sporting an 80 MHz Tensilica MCU with an embedded wifi stack allowing real-time telemetry while the UAV is in flight. 
+**What the above board** lacks is embedded connectivity and the next example while similar in purpose makes up for this deficiency. It is an [ESP8266 Flight Controller](https://www.tindie.com/products/onehorse/esp8266-flight-controller/) sporting an 80 MHz Tensilica MCU with an embedded wifi stack allowing real-time telemetry while the UAV is in flight. 
 
 ![](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2016-07-12T03:42:56.080Z-ESP8266FC.top.4.jpg.855x570_q85_pad_rcrop.jpg)
-This extremely useful for tuning the flight parameters as well as diagnosing vibration and other flight control issues. The flight control navigation depends on the EM7180 quaternions
+
+This extremely useful for tuning the flight parameters as well as diagnosing vibration and other flight control issues. 
+
+The flight control navigation depends on the EM7180 quaternions again using the MPU9250 as the source of the underlying IMU data but this time coupled with the MS5637 altimeter, which the EM7180 is also managing. In fact, having the altimetry data available inside the EM7180 allows additional fusion of the pressure data with the accelerometer data to obtain a drift-stabilized altitude estimation that allows altitude hold accurate to one or two feet even in very small (<50 g) UAVs!
+
+**Moving away** from flight controllers, the next application is a Spelunker's Aid with the fanciful name of _Lavinia_. 
+
+Lavinia
