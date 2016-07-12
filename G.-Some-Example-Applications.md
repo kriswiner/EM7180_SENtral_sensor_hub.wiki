@@ -19,3 +19,8 @@ The top of the board has an rgb led, an EM7180 sensor hub as master to a slave M
 The board has I2C, SPI, UART and 5 PWM pins broken out. The ports are useful for diagnostics and to add additional sensors or radios, and the PWMs for the R/C radio and to drive brushless motors without a design change.
 
 In fact, the board is surprisingly general purpose since the motor driver and inertial navigation functions as well as the available ports for expansion allow it to serve a variety of applications. It would make a great robotics controller as well!
+
+What the above board lacks is embedded connectivity and the next example while similar in purpose makes up for this deficiency. It is an [ESP8266 Flight Controller](https://www.tindie.com/products/onehorse/esp8266-flight-controller/) sporting an 80 MHz Tensilica MCU with an embedded wifi stack allowing real-time telemetry while the UAV is in flight. 
+
+![](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2016-07-12T03:42:56.080Z-ESP8266FC.top.4.jpg.855x570_q85_pad_rcrop.jpg)
+This extremely useful for tuning the flight parameters as well as diagnosing vibration and other flight control issues. The flight control navigation depends on the EM7180 quaternions
