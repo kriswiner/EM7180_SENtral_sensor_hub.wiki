@@ -24,7 +24,7 @@ In fact, the board is surprisingly general purpose since the motor driver and in
 
 ![](https://d3s5r33r268y59.cloudfront.net/44691/products/thumbs/2016-07-12T03:42:56.080Z-ESP8266FC.top.4.jpg.855x570_q85_pad_rcrop.jpg)
 
-This extremely useful for tuning the flight parameters as well as diagnosing vibration and other flight control issues. 
+This is extremely useful for tuning the flight parameters as well as diagnosing vibration and other flight control issues. 
 
 The flight control navigation depends on the EM7180 quaternions again using the MPU9250 as the source of the underlying IMU data but this time coupled with the MS5637 altimeter, which the EM7180 is also managing. In fact, having the altimetry data available inside the EM7180 allows additional fusion of the pressure data with the accelerometer data to obtain a drift-stabilized altitude estimation that allows altitude hold accurate to one or two feet even in very small (<50 g) UAVs!
 
