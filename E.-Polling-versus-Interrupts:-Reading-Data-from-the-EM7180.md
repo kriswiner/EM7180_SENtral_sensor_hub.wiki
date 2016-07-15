@@ -9,3 +9,98 @@ These descriptions of polling and interrupt service sound superficially similar;
 As an example, when using the [ESP8285](https://www.tindie.com/products/onehorse/esp8285-development-board/) with a Tensilica 80 MHz processor (no FPU) the host iterates the Madgwick open-source sensor fusion algorithm on the last set of scaled sensor data provided by the EM7180 whenever the host is not busy communicating with the EM7180 and/or reading the EM7180 data. There are other tasks the host has to perform but these are the two main ones. With polling I can achieve almost 2 kHz Madgwick iteration rates with this processor. And since, in this example, I am running the gyro and accel at 200 Hz, this means for every new set of gyro/accel data I can iterate ten times for better asymptotic orientation estimation with the Madgwick algorithm. When I switch to an interrupt-based scheme, the Madgwick algorithm runs at 3 kHz, a 50% improvement in efficiency. This means, in some sense, the ESP8285 host is spending half its time polling for data when there is no new data result. This is a terrible waste of resources and the use of interrupts instead allows the processor to attend to other tasks, sleep more often to save power, or a combination of the two which means more efficient use of available resources. The rule is simple: if you are using a slow processor, polling should be adequate; if you are using a Cortex M3 or M4 processor or faster, interrupts are the way to go.
 
 Let's take a closer look at how to accomplish both polling and interrupt servicing in a typical host-side program.
+
+For polling, the program will look something like this:
+
+`void loop()
+{  
+  if(!passThru) {
+
+    serial_input = Serial.read();
+    if (serial_input == 49)
+    {
+      delay(100);
+      EM7180_get_WS_params();
+      
+      // Put the Sentral in pass-thru mode
+      WS_PassThroughMode();
+
+      // Store WarmStart data to the M24512DFM I2C EEPROM
+      writeSenParams();
+
+      // Take Sentral out of pass-thru mode and re-start algorithm
+      WS_Resume();
+      warm_start_saved = 1;
+    }
+
+    // If intpin goes high, all data registers have new data
+ if(newData == true) {  // On interrupt, read data
+     newData = false;  // reset newData flag
+
+     
+  // Check event status register, way to chech data ready by polling rather than interrupt
+  uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
+  
+   // Check for errors
+  if(eventStatus & 0x02) { // error detected, what is it?
+  
+  uint8_t errorStatus = readByte(EM7180_ADDRESS, EM7180_ErrorRegister);
+  if(!errorStatus) {
+  Serial.print(" EM7180 sensor status = "); Serial.println(errorStatus);
+  if(errorStatus == 0x11) Serial.print("Magnetometer failure!");
+  if(errorStatus == 0x12) Serial.print("Accelerometer failure!");
+  if(errorStatus == 0x14) Serial.print("Gyro failure!");
+  if(errorStatus == 0x21) Serial.print("Magnetometer initialization failure!");
+  if(errorStatus == 0x22) Serial.print("Accelerometer initialization failure!");
+  if(errorStatus == 0x24) Serial.print("Gyro initialization failure!");
+  if(errorStatus == 0x30) Serial.print("Math error!");
+  if(errorStatus == 0x80) Serial.print("Invalid sample rate!");
+  }
+  
+  // Handle errors ToDo
+  
+  }
+ 
+ // if no errors, see if new data is ready
+  if(eventStatus & 0x10) { // new acceleration data available
+     readSENtralAccelData(accelCount);
+  
+    // Now we'll calculate the accleration value into actual g's
+    ax = (float)accelCount[0]*0.000488;  // get actual g value
+    ay = (float)accelCount[1]*0.000488;    
+    az = (float)accelCount[2]*0.000488;  
+  }
+  
+   if(eventStatus & 0x20) { // new gyro data available
+    readSENtralGyroData(gyroCount);
+  
+    // Now we'll calculate the gyro value into actual dps's
+    gx = (float)gyroCount[0]*0.153;  // get actual dps value
+    gy = (float)gyroCount[1]*0.153;    
+    gz = (float)gyroCount[2]*0.153;  
+   }
+
+  if(eventStatus & 0x08) { // new mag data available
+    readSENtralMagData(magCount);
+  
+    // Now we'll calculate the mag value into actual G's
+    mx = (float)magCount[0]*0.305176;  // get actual G value
+    my = (float)magCount[1]*0.305176;    
+    mz = (float)magCount[2]*0.305176;  
+   }
+   
+   if(eventStatus & 0x04) { // new quaternion data available
+    readSENtralQuatData(Q); 
+   }
+
+   // get MS5637 pressure
+   if(eventStatus & 0x40) { // new baro data available
+    rawPressure = readSENtralBaroData();
+    pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
+
+    // get MS5637 temperature
+    rawTemperature = readSENtralTempData();  
+    temperature = (float) rawTemperature*0.01;  // temperature in degrees C
+   }
+ }
+  }`
