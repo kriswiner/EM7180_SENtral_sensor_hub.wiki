@@ -1,3 +1,4 @@
+
 Once the EM7180 has been configured by the host (sensor full scale, bandwidth, sample rates, etc) there are two choices for acquiring data from EM7180 register reads: polling and interrupt service. 
 
 Polling simply means reading the EventStatus register periodically or at the start of the perpetual loop, interpreting the set bits in the resulting eight-bit byte, and taking appropriate steps, i.e., read the new quaternion data or handle a reported error, etc.
@@ -12,32 +13,11 @@ Let's take a closer look at how to accomplish both polling and interrupt servici
 
 For polling, the program will look something like this:
 
-`void loop()
-{  
+`
+    void loop()
+   {  
   if(!passThru) {
 
-    serial_input = Serial.read();
-    if (serial_input == 49)
-    {
-      delay(100);
-      EM7180_get_WS_params();
-      
-      // Put the Sentral in pass-thru mode
-      WS_PassThroughMode();
-
-      // Store WarmStart data to the M24512DFM I2C EEPROM
-      writeSenParams();
-
-      // Take Sentral out of pass-thru mode and re-start algorithm
-      WS_Resume();
-      warm_start_saved = 1;
-    }
-
-    // If intpin goes high, all data registers have new data
- if(newData == true) {  // On interrupt, read data
-     newData = false;  // reset newData flag
-
-     
   // Check event status register, way to chech data ready by polling rather than interrupt
   uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
   
@@ -61,7 +41,7 @@ For polling, the program will look something like this:
   
   }
  
- // if no errors, see if new data is ready
+  // if no errors, see if new data is ready
   if(eventStatus & 0x10) { // new acceleration data available
      readSENtralAccelData(accelCount);
   
@@ -80,7 +60,7 @@ For polling, the program will look something like this:
     gz = (float)gyroCount[2]*0.153;  
    }
 
-  if(eventStatus & 0x08) { // new mag data available
+   if(eventStatus & 0x08) { // new mag data available
     readSENtralMagData(magCount);
   
     // Now we'll calculate the mag value into actual G's
@@ -102,5 +82,5 @@ For polling, the program will look something like this:
     rawTemperature = readSENtralTempData();  
     temperature = (float) rawTemperature*0.01;  // temperature in degrees C
    }
- }
+  }
   }`
