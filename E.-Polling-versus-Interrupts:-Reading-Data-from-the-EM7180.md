@@ -14,9 +14,10 @@ Let's take a closer look at how to accomplish both polling and interrupt servici
 For polling, the program will look something like this:
 
 `
-    void loop()
-    {  
-    if(!passThru) {
+
+     void loop()
+     {  
+     if(!passThru) {
 
     // Check event status register, way to chech data ready by polling rather than interrupt
     uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
@@ -43,7 +44,7 @@ For polling, the program will look something like this:
  
     // if no errors, see if new data is ready
     if(eventStatus & 0x10) { // new acceleration data available
-     readSENtralAccelData(accelCount);
+    readSENtralAccelData(accelCount);
   
     // Now we'll calculate the accleration value into actual g's
     ax = (float)accelCount[0]*0.000488;  // get actual g value
@@ -51,7 +52,7 @@ For polling, the program will look something like this:
     az = (float)accelCount[2]*0.000488;  
    }
   
-   if(eventStatus & 0x20) { // new gyro data available
+    if(eventStatus & 0x20) { // new gyro data available
     readSENtralGyroData(gyroCount);
   
     // Now we'll calculate the gyro value into actual dps's
@@ -60,7 +61,7 @@ For polling, the program will look something like this:
     gz = (float)gyroCount[2]*0.153;  
    }
 
-   if(eventStatus & 0x08) { // new mag data available
+    if(eventStatus & 0x08) { // new mag data available
     readSENtralMagData(magCount);
   
     // Now we'll calculate the mag value into actual G's
@@ -69,18 +70,20 @@ For polling, the program will look something like this:
     mz = (float)magCount[2]*0.305176;  
    }
    
-   if(eventStatus & 0x04) { // new quaternion data available
+    if(eventStatus & 0x04) { // new quaternion data available
     readSENtralQuatData(Q); 
-   }
+    }
 
    // get MS5637 pressure
-   if(eventStatus & 0x40) { // new baro data available
+    if(eventStatus & 0x40) { // new baro data available
     rawPressure = readSENtralBaroData();
     pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
 
     // get MS5637 temperature
     rawTemperature = readSENtralTempData();  
     temperature = (float) rawTemperature*0.01;  // temperature in degrees C
-   }
-  }
-  }`
+    }
+    }
+    }
+
+`
