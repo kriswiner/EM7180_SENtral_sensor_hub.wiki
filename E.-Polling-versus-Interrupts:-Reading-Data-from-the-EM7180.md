@@ -50,7 +50,7 @@ For polling, the program will look something like this:
     ax = (float)accelCount[0]*0.000488;  // get actual g value
     ay = (float)accelCount[1]*0.000488;    
     az = (float)accelCount[2]*0.000488;  
-   }
+    }
   
     if(eventStatus & 0x20) { // new gyro data available
     readSENtralGyroData(gyroCount);
@@ -59,7 +59,7 @@ For polling, the program will look something like this:
     gx = (float)gyroCount[0]*0.153;  // get actual dps value
     gy = (float)gyroCount[1]*0.153;    
     gz = (float)gyroCount[2]*0.153;  
-   }
+    }
 
     if(eventStatus & 0x08) { // new mag data available
     readSENtralMagData(magCount);
@@ -68,7 +68,7 @@ For polling, the program will look something like this:
     mx = (float)magCount[0]*0.305176;  // get actual G value
     my = (float)magCount[1]*0.305176;    
     mz = (float)magCount[2]*0.305176;  
-   }
+    }
    
     if(eventStatus & 0x04) { // new quaternion data available
     readSENtralQuatData(Q); 
