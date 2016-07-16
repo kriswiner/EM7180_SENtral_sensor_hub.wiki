@@ -134,11 +134,9 @@ Okay, let's see how to make use of this:
      if(!passThru) {
 
 
-     **// If intpin goes high, all data registers have new data**
-
-     **if(newData == true) {  // On interrupt, read data**
-
-     **newData = false;  // reset newData flag**
+        **// If intpin goes high, all data registers have new data**
+        **if(newData == true) {  // On interrupt, read data**
+        **newData = false;  // reset newData flag**
 
      
 
