@@ -116,7 +116,7 @@ Finally, at the end of the setup section I need to attach an interrupt service f
    
        }
 
-The function attachInterrupt specifies intpin as the pin the host will monitor for changes from the EM7180 in this case, when a RISING condition is detected, that is when the pin voltage goes from zero to 3V3 and a rising edge is detected, the interrupt will be activated and the function myinthandler will be called. myinthandler is an arbitrary function that should be designed to do as little as possible in the shortest amount of time possible. here is what I am using:
+The function attachInterrupt specifies intpin as the pin the host will monitor for changes from the EM7180 in this case, when a RISING condition is detected, that is when the pin voltage goes from zero to 3V3 and a rising edge is detected, the interrupt will be activated and the function **myinthandler** will be called. **myinthandler** is an arbitrary function that should be designed to do as little as possible in the shortest amount of time possible. Here is what I am using:
 
      void myinthandler()
      {
