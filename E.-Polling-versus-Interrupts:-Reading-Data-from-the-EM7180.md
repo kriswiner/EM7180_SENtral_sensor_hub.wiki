@@ -84,27 +84,34 @@ For polling, the program will look something like this:
     temperature = (float) rawTemperature*0.01;  // temperature in degrees C
     }
     }
-    }
-
-`
+    }`
 
 You can see the polling strategy plainly in the code snippet above, which occurs at the top of the perpetual loop. The idea is to read the EventStatus register first thing, determine which bits are set, then take the appropriate action. Simple. If the error bit is set, read the error register to determine which error(s) is set and report to the user. if the new pressure data bit is set, read the new pressure sensor data, etc. This is logically very simple and is likely the first approach most users of the EM7180 will take. But using interrupts is not all that more complicated!
 
 Here's what you have to do. First, specify which digital IO pin on the host will be connected to the EM7180 interrupt. On the [Ultimate Sensor Fusion Solution](https://www.tindie.com/products/onehorse/ultimate-sensor-fusion-solution/), the EM7180 host interrupt is exposed on the lower right corner of the board edge and may be connected to any available host digital IO pin capable of handling interrupt service. In this example I chose host pin 14 at the tope of the program before the setup (if using Arduino):
 
-` 
-       int intpin = 14;  // This can be changed to any available GPIO
+`      int intpin = 14;  // This can be changed to any available GPIO
        bool newData = false;
-       bool newMagData = false;
-`
+       bool newMagData = false;`
+
 I also have a couple of flags I am going to set as pat of the interrupt service routine.
 
 Next I need to set the pin mode of the host interrupt pin, typically done in the setup portion of the program for Arduino users:
 
-`  
-  // Set up the interrupt pin, its set as active high, push-pull`
-  pinMode(intpin, INPUT);
-  pinMode(myLed, OUTPUT);
-  digitalWrite(myLed, HIGH);
-`
+`    // Set up the interrupt pin, its set as active high, push-pull`
+     pinMode(intpin, INPUT);
+     pinMode(myLed, OUTPUT);
+     digitalWrite(myLed, HIGH);`
 
+Finally, at the end of the setup section I need to attach an interrupt service function to the interrupt pin and specify the condition that, once detected by the host, will cause the service routine to run:
+
+`    void setup() 
+{
+. . .
+
+    attachInterrupt(intpin, myinthandler, RISING);  // define interrupt for INT pin output of EM7180
+
+     // Check event status register, way to check data ready by polling rather than interrupt
+     readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register and interrupt
+   
+  }`
