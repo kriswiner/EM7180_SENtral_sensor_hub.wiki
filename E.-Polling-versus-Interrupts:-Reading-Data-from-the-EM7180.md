@@ -92,7 +92,6 @@ Here's what you have to do. First, specify which digital IO pin on the host will
 
       int intpin = 14;  // This can be changed to any available GPIO
       bool newData = false;
-      bool newMagData = false;
 
 
 I also have a couple of flags I am going to set as pat of the interrupt service routine.
