@@ -13,8 +13,6 @@ Let's take a closer look at how to accomplish both polling and interrupt servici
 
 For polling, the program will look something like this:
 
-`
-
      void loop()
      {  
      if(!passThru) {
@@ -83,8 +81,8 @@ For polling, the program will look something like this:
     rawTemperature = readSENtralTempData();  
     temperature = (float) rawTemperature*0.01;  // temperature in degrees C
     }
+   
     }
-    }`
 
 
 You can see the polling strategy plainly in the code snippet above, which occurs at the top of the perpetual loop. The idea is to read the EventStatus register first thing, determine which bits are set, then take the appropriate action. Simple. If the error bit is set, read the error register to determine which error(s) is set and report to the user. if the new pressure data bit is set, read the new pressure sensor data, etc. This is logically very simple and is likely the first approach most users of the EM7180 will take. But using interrupts is not all that more complicated!
@@ -118,3 +116,104 @@ Finally, at the end of the setup section I need to attach an interrupt service f
        readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register and interrupt
    
        }
+
+The function attachInterrupt specifies intpin as the pin the host will monitor for changes from the EM7180 in this case, when a RISING condition is detected, that is when the pin voltage goes from zero to 3V3 and a rising edge is detected, the interrupt will be activated and the function myinthandler will be called. myinthandler is an arbitrary function that should be designed to do as little as possible in the shortest amount of time possible. here is what I am using:
+
+     void myinthandler()
+     {
+       newData = true;
+     }
+
+All that happens when an interrupt from the EM7180 is detected is that a boolean "newData" flag is set. One might be tempted to get clever here and read the EventStatus register and maybe even the data registers (Oh my!) in the interrupt handler. Bad idea. This is because these reads are typically blocking, meaning that the host will do nothing else while it waits for the I2C or SPI transactions to complete. If you have a host MCU and host APIs that allow asynchronous IO like the STM32L4, then you just might get away with this. But for most MCUs, you are asking for the whole program to seize up and crash. Best practice is, don't do it!
+
+Okay, let's see how to make use of this:
+
+     void loop()
+     {  
+     if(!passThru) {
+
+
+     **// If intpin goes high, all data registers have new data**
+     **if(newData == true) {  // On interrupt, read data**
+     **newData = false;  // reset newData flag**
+
+     
+
+    // Check event status register, way to chech data ready by polling rather than interrupt
+    uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
+  
+    // Check for errors
+    if(eventStatus & 0x02) { // error detected, what is it?
+  
+    uint8_t errorStatus = readByte(EM7180_ADDRESS, EM7180_ErrorRegister);
+    if(!errorStatus) {
+    Serial.print(" EM7180 sensor status = "); Serial.println(errorStatus);
+    if(errorStatus == 0x11) Serial.print("Magnetometer failure!");
+    if(errorStatus == 0x12) Serial.print("Accelerometer failure!");
+    if(errorStatus == 0x14) Serial.print("Gyro failure!");
+    if(errorStatus == 0x21) Serial.print("Magnetometer initialization failure!");
+    if(errorStatus == 0x22) Serial.print("Accelerometer initialization failure!");
+    if(errorStatus == 0x24) Serial.print("Gyro initialization failure!");
+    if(errorStatus == 0x30) Serial.print("Math error!");
+    if(errorStatus == 0x80) Serial.print("Invalid sample rate!");
+    }
+  
+    // Handle errors ToDo
+  
+    }
+ 
+    // if no errors, see if new data is ready
+    if(eventStatus & 0x10) { // new acceleration data available
+    readSENtralAccelData(accelCount);
+  
+    // Now we'll calculate the accleration value into actual g's
+    ax = (float)accelCount[0]*0.000488;  // get actual g value
+    ay = (float)accelCount[1]*0.000488;    
+    az = (float)accelCount[2]*0.000488;  
+    }
+  
+    if(eventStatus & 0x20) { // new gyro data available
+    readSENtralGyroData(gyroCount);
+  
+    // Now we'll calculate the gyro value into actual dps's
+    gx = (float)gyroCount[0]*0.153;  // get actual dps value
+    gy = (float)gyroCount[1]*0.153;    
+    gz = (float)gyroCount[2]*0.153;  
+    }
+
+    if(eventStatus & 0x08) { // new mag data available
+    readSENtralMagData(magCount);
+  
+    // Now we'll calculate the mag value into actual G's
+    mx = (float)magCount[0]*0.305176;  // get actual G value
+    my = (float)magCount[1]*0.305176;    
+    mz = (float)magCount[2]*0.305176;  
+    }
+   
+    if(eventStatus & 0x04) { // new quaternion data available
+    readSENtralQuatData(Q); 
+    }
+
+    // get MS5637 pressure
+    if(eventStatus & 0x40) { // new baro data available
+    rawPressure = readSENtralBaroData();
+    pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
+
+    // get MS5637 temperature
+    rawTemperature = readSENtralTempData();  
+    temperature = (float) rawTemperature*0.01;  // temperature in degrees C
+    }
+    }
+    }
+
+I have simply added a check for the newData == TRUE flag at the top of the perpetual loop. If it is not set, this means the interrupt wasn't received which means there is no new data. Any time-consuming reading of the EM7180 registers is completely avoided on this pass through the loop and the MCU can attend to other things or sleep for a few hundred microseconds until the interrupt is received. After that, the  program sets the newData flag back to FALSE and the EM7180 EventStatus and corresponding EM7180 data registers are read just like in the polling case.
+
+There is one little nuance that can prove very useful once you get the hang of using interrupts. The EM7180 can be configured to interrupt the host for a variety of reasons. Here is how:
+
+      // Enable interrupt to host upon certain events
+      // choose host interrupts when any sensor updated (0x40), new gyro data (0x20), new accel data (0x10),
+      // new mag data (0x08), quaternions updated (0x04), an error occurs (0x02), or the SENtral needs to be
+      // reset(0x01)
+     writeByte(EM7180_ADDRESS, EM7180_EnableEvents, 0x07);
+
+By setting the appropriate bits in the EM7180 EnableEvents register the host can be alerted for specific occurrences and can ignore others. For example, perhaps an application requires running the gyro and accelerometer at sample rates of 1 kHz or more but the host only needs to update the quaternions at 100 Hz. There would be no reason to interrupt the host at 1 kHz when more often than not no new quaternion data would be available. I am sure you can think of scenarios in your own application where this discrimination between interrupt sources might be useful.
