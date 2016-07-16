@@ -126,6 +126,8 @@ The function attachInterrupt specifies intpin as the pin the host will monitor f
 
 All that happens when an interrupt from the EM7180 is detected is that a boolean "newData" flag is set. One might be tempted to get clever here and read the EventStatus register and maybe even the data registers (Oh my!) in the interrupt handler. Bad idea. This is because these reads are typically blocking, meaning that the host will do nothing else while it waits for the I2C or SPI transactions to complete. If you have a host MCU and host APIs that allow asynchronous IO like the STM32L4, then you just might get away with this. But for most MCUs, you are asking for the whole program to seize up and crash. Best practice is, don't do it!
 
+The last subtlety in setting up the interrupt service is that the EM7180 interrupt, once activated, is latched, meaning it stays HIGH until the EvenStatus register is read. So just before leaving the setup function the EventStatus register has to be read to clear the interrupt so that once in the perpetual loop a rising edge can be detected on the first interruptable event.
+
 Okay, let's see how to make use of this:
 
      void loop()
