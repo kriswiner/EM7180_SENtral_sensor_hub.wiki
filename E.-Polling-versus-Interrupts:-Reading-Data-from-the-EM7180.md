@@ -17,7 +17,7 @@ For polling, the program will look something like this:
      {  
      if(!passThru) {
 
-    // Check event status register, way to chech data ready by polling rather than interrupt
+    // Check event status register, check data ready by polling rather than interrupt
     uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
   
     // Check for errors
@@ -44,7 +44,7 @@ For polling, the program will look something like this:
     if(eventStatus & 0x10) { // new acceleration data available
     readSENtralAccelData(accelCount);
   
-    // Now we'll calculate the accleration value into actual g's
+    // Now we'll calculate the acceleration value into actual g's
     ax = (float)accelCount[0]*0.000488;  // get actual g value
     ay = (float)accelCount[1]*0.000488;    
     az = (float)accelCount[2]*0.000488;  
@@ -141,7 +141,7 @@ Okay, let's see how to make use of this:
 
      
 
-    // Check event status register, way to chech data ready by polling rather than interrupt
+    // Check event status register, after receipt of interrupt
     uint8_t eventStatus = readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register
   
     // Check for errors
@@ -168,7 +168,7 @@ Okay, let's see how to make use of this:
     if(eventStatus & 0x10) { // new acceleration data available
     readSENtralAccelData(accelCount);
   
-    // Now we'll calculate the accleration value into actual g's
+    // Now we'll calculate the acceleration value into actual g's
     ax = (float)accelCount[0]*0.000488;  // get actual g value
     ay = (float)accelCount[1]*0.000488;    
     az = (float)accelCount[2]*0.000488;  
@@ -208,7 +208,7 @@ Okay, let's see how to make use of this:
     }
     }
 
-I have simply added a check for the newData == TRUE flag at the top of the perpetual loop. If it is not set, this means the interrupt wasn't received which means there is no new data. Any time-consuming reading of the EM7180 registers is completely avoided on this pass through the loop and the MCU can attend to other things or sleep for a few hundred microseconds until the interrupt is received. After that, the  program sets the newData flag back to FALSE and the EM7180 EventStatus and corresponding EM7180 data registers are read just like in the polling case.
+I have simply added a check for the newData == TRUE flag at the top of the perpetual loop (in bold). If it is not set, this means the interrupt wasn't received which means there is no new data. Any time-consuming reading of the EM7180 registers is completely avoided on this pass through the loop and the MCU can attend to other things or sleep for a few hundred microseconds until the interrupt is received. After that, the  program sets the newData flag back to FALSE and the EM7180 EventStatus and corresponding EM7180 data registers are read just like in the polling case.
 
 There is one little nuance that can prove very useful once you get the hang of using interrupts. The EM7180 can be configured to interrupt the host for a variety of reasons. Here is how:
 
