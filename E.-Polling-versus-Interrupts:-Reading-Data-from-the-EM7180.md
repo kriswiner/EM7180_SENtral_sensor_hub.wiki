@@ -90,7 +90,7 @@ You can see the polling strategy plainly in the code snippet above, which occurs
 Here's what you have to do. First, specify which digital IO pin on the host will be connected to the EM7180 interrupt. On the [Ultimate Sensor Fusion Solution](https://www.tindie.com/products/onehorse/ultimate-sensor-fusion-solution/), the EM7180 host interrupt is exposed on the lower right corner of the board edge and may be connected to any available host digital IO pin capable of handling interrupt service. In this example I chose host pin 14 at the top of the program before the setup (if using Arduino):
 
 
-      int intpin = 14;  // This can be changed to any available GPIO
+      int intPin = 14;  // This can be changed to any available GPIO
       bool newData = false;
 
 
@@ -99,7 +99,7 @@ I also have a flag I am going to set as part of the interrupt service routine.
 Next I need to set the pin mode of the host interrupt pin, typically done in the setup portion of the program for Arduino users:
 
     // Set up the host interrupt pin as an INPUT to receive signals from the EM7180
-     pinMode(intpin, INPUT);
+     pinMode(intPin, INPUT);
      pinMode(myLed, OUTPUT);
      digitalWrite(myLed, HIGH);
 
@@ -109,14 +109,14 @@ Finally, at the end of the setup section I need to attach an interrupt service f
        {
        . . .
 
-       attachInterrupt(intpin, myinthandler, RISING);  // define interrupt for INT pin output of EM7180
+       attachInterrupt(intPin, myinthandler, RISING);  // define interrupt for INT pin output of EM7180
 
-       // Check event status register to clear the EM7180 interrupt befroe the main loop
+       // Check event status register to clear the EM7180 interrupt before the main loop
        readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register and interrupt
    
        }
 
-The function attachInterrupt specifies intpin as the pin the host will monitor for changes from the EM7180 in this case, when a RISING condition is detected, that is when the pin voltage goes from zero to 3V3 and a rising edge is detected, the interrupt will be activated and the function **myinthandler** will be called. **myinthandler** is an arbitrary function that should be designed to do as little as possible in the shortest amount of time possible. Here is what I am using:
+The function attachInterrupt specifies intPin as the pin the host will monitor for changes from the EM7180 in this case, when a RISING condition is detected, that is when the pin voltage goes from zero to 3V3 and a rising edge is detected, the interrupt will be activated and the function **myinthandler** will be called. **myinthandler** is an arbitrary function that should be designed to do as little as possible in the shortest amount of time possible. Here is what I am using:
 
      void myinthandler()
      {
