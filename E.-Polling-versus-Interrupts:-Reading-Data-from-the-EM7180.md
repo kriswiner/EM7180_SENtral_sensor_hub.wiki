@@ -134,9 +134,9 @@ Okay, let's see how to make use of this:
      if(!passThru) {
 
 
-        //**If intpin goes high, all data registers have new data**
-        if(newData == true) {  **// On interrupt, read data**
-        newData = false;  **// reset newData flag**
+        //If intpin goes high, all data registers have new data
+        if(newData == true) {  // On interrupt, read data
+        newData = false;  // reset newData flag
        
      
     // Check event status register, after receipt of interrupt
@@ -206,7 +206,7 @@ Okay, let's see how to make use of this:
     }
     }
 
-I have simply added a check for the newData == TRUE flag at the top of the perpetual loop (in bold). If it is not set, this means the interrupt wasn't received which means there is no new data. Any time-consuming reading of the EM7180 registers is completely avoided on this pass through the loop and the MCU can attend to other things or sleep for a few hundred microseconds until the interrupt is received. After that, the  program sets the newData flag back to FALSE and the EM7180 EventStatus and corresponding EM7180 data registers are read just like in the polling case.
+I have simply added a check for the newData == TRUE flag at the top of the perpetual loop. If the flag is not set, this means the interrupt wasn't received which means there is no new data. Any time-consuming reading of the EM7180 registers is completely avoided on this pass through the loop and the MCU can attend to other things or sleep for a few hundred microseconds until the interrupt is received. After that, the  program sets the newData flag back to FALSE and the EM7180 EventStatus and corresponding EM7180 data registers are read just like in the polling case.
 
 There is one little nuance that can prove very useful once you get the hang of using interrupts. The EM7180 can be configured to interrupt the host for a variety of reasons. Here is how:
 
