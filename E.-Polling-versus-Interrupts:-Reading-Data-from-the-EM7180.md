@@ -134,7 +134,7 @@ Okay, let's see how to make use of this:
      if(!passThru) {
 
 
-        //If intpin goes high, the EM7180 has new data
+        //If intPin goes high, the EM7180 has new data
         if(newData == true) {  // On interrupt, read data
         newData = false;  // reset newData flag
        
