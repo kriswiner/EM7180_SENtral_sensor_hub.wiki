@@ -98,7 +98,7 @@ I also have a flag I am going to set as part of the interrupt service routine.
 
 Next I need to set the pin mode of the host interrupt pin, typically done in the setup portion of the program for Arduino users:
 
-    // Set up the interrupt pin, its set as active high, push-pull
+    // Set up the host interrupt pin as an INPUT to receive signals from the EM7180
      pinMode(intpin, INPUT);
      pinMode(myLed, OUTPUT);
      digitalWrite(myLed, HIGH);
@@ -111,7 +111,7 @@ Finally, at the end of the setup section I need to attach an interrupt service f
 
        attachInterrupt(intpin, myinthandler, RISING);  // define interrupt for INT pin output of EM7180
 
-       // Check event status register, way to check data ready by polling rather than interrupt
+       // Check event status register to clear the EM7180 interrupt befroe the main loop
        readByte(EM7180_ADDRESS, EM7180_EventStatus); // reading clears the register and interrupt
    
        }
