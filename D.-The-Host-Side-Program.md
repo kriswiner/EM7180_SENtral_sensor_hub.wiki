@@ -76,7 +76,7 @@ The next portion of the code initializes the SENtral, configures the individual 
     writeByte(EM7180_ADDRESS, EM7180_ACC_LPF_BW, 0x03); // 41Hz
     writeByte(EM7180_ADDRESS, EM7180_GYRO_LPF_BW, 0x03); // 41Hz
     // Set accel/gyro/mag desired ODR rates
-    writeByte(EM7180_ADDRESS, EM7180_QRateDivisor, 0x01); // 100 Hz
+    writeByte(EM7180_ADDRESS, EM7180_QRateDivisor, 0x02); // 100 Hz
     writeByte(EM7180_ADDRESS, EM7180_MagRate, 0x64); // 100 Hz
     writeByte(EM7180_ADDRESS, EM7180_AccelRate, 0x14); // 200/10 Hz
     writeByte(EM7180_ADDRESS, EM7180_GyroRate, 0x14); // 200/10 Hz
@@ -315,7 +315,7 @@ From the data sheet, the quaternion data produced by the SENtral sensor fusion e
 
  ![table](https://cloud.githubusercontent.com/assets/6698410/12013960/0c673a96-acd7-11e5-8aa6-41519fde7df9.gif)
 
-Where the four quaternions that represent a unique orientation is 3D space are to be constructed from four bytes each. How is this to be accomplished?
+Where the four quaternions that represent a unique orientation in 3D space are to be constructed from four bytes each. How is this to be accomplished?
 
 If one simply constructs a 32 bit integer from the four bytes and recasts the result into a floating point type, the result will not be correct. The correct approach is to use a union function. First, let us take a look at one way to read the quaternions from the SENtral via the following function:
 
