@@ -373,5 +373,12 @@ The heading or yaw provides orientation relative to a fixed axis along True Nort
 
 Likewise, estimation of acceleration with the gravity components removed provides the inertial information from which estimations of instantaneous velocity, through single integration, and relative position, through double integration, can be made. These estimates are limited in accuracy by the jitter or white noise of the underlying sensors, which when integrated produces an additive, compounding error rendering inaccurate estimates of position in a fairly short time even for well calibrated and stable sensors. Still, velocity estimation and dead reckoning are possible in many applications and gravity-free acceleration is one of the ingredients that make this possible.
 
+Practically, we begin by constructing elements of the 3 x 3 rotation matrix from the quaternion values. We don't really need all of them, just the following:
+
+    `a12 =   2.0f * (q[1] * q[2] + q[0] * q[3]);`
+    `a22 =   q[0] * q[0] + q[1] * q[1] - q[2] * q[2] - q[3] * q[3];`
+    `a31 =   2.0f * (q[0] * q[1] + q[2] * q[3]);`
+    `a32 =   2.0f * (q[1] * q[3] - q[0] * q[2]);`
+    `a33 =   q[0] * q[0] - q[1] * q[1] - q[2] * q[2] + q[3] * q[3];`
 
 
