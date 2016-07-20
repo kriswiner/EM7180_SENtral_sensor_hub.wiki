@@ -375,10 +375,29 @@ Likewise, estimation of acceleration with the gravity components removed provide
 
 Practically, we begin by constructing elements of the 3 x 3 rotation matrix from the quaternion values. We don't really need all of them, just the following:
 
-    `a12 =   2.0f * (q[1] * q[2] + q[0] * q[3]);`
-    `a22 =   q[0] * q[0] + q[1] * q[1] - q[2] * q[2] - q[3] * q[3];`
-    `a31 =   2.0f * (q[0] * q[1] + q[2] * q[3]);`
-    `a32 =   2.0f * (q[1] * q[3] - q[0] * q[2]);`
-    `a33 =   q[0] * q[0] - q[1] * q[1] - q[2] * q[2] + q[3] * q[3];`
+        a12 =   2.0f * (q[1] * q[2] + q[0] * q[3]);
+        a22 =   q[0] * q[0] + q[1] * q[1] - q[2] * q[2] - q[3] * q[3];
+        a31 =   2.0f * (q[0] * q[1] + q[2] * q[3]);
+        a32 =   2.0f * (q[1] * q[3] - q[0] * q[2]);
+        a33 =   q[0] * q[0] - q[1] * q[1] - q[2] * q[2] + q[3] * q[3];
 
+the yaw, pitch and roll can be constructed from these direction cosine elements of the matrix in the usual way:
+
+        pitch = -asin(a32);
+        roll  =  atan(a31, a33);
+        yaw   =  atan(a12, a22);
+
+Then the gravity estimation is simply the bottom row of the rotation matrix, namely:
+
+        gx = -a31;
+        gy = -a32;
+        gz =  a33;
+
+and the linear acceleration with gravity removed is then simply:
+
+        linax = ax + a31;
+        linay = ay + a32;
+        linaz = az - a33;
+
+where ax, ay, and az are the properly scale, measured accelerations read from the EM7180. With the absolute orientation estimation and the dynamical linear acceleration it should be possible to estimate instantaneous velocities and even track position changes for short times. In more sophisticated approaches, the linear acceleration and the resulting velocity estimates are coupled with step counting and augmented with GPS velocity and position estimates for dead reckoning and pedometry applications.
 
