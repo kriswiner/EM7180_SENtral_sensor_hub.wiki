@@ -365,3 +365,13 @@ Verify that the SENtral is configured properly by confirming that the heading va
 
 Lastly, since magnetic North and True North can deviate depending on the magnetic declination, some consideration of this effect can produce a more accurate absolute orientation. For example, the magnetic declination was 13 degrees 40 minutes East in San Francisco on 9/18/2015, meaning one has to add 13.7 degrees to the heading to get True North. It is better to do this before the addition of 2pi in the above translation test to avoid large discontinuities in heading.
 
+**Gravity and Linear Acceleration**
+
+One of the advantages of using the quaternion rather than Euler angle output from the EM7180 is that there are several interesting quantities in addition to yaw, pitch, and roll that can be constructed from quaternions on the host. Of principle interest for navigation are the estimation of gravity and linear acceleration (acceleration with the gravity components removed). 
+
+The heading or yaw provides orientation relative to a fixed axis along True North and parallel to the ground. For any kind of rolling or flying robot, an estimation of the gravity vector provides a convenient (and really the only) reference for the fixed axis perpendicular to the ground. 
+
+Likewise, estimation of acceleration with the gravity components removed provides the inertial information from which estimations of instantaneous velocity, through single integration, and relative position, through double integration, can be made. These estimates are limited in accuracy by the jitter or white noise of the underlying sensors, which when integrated produces an additive, compounding error rendering inaccurate estimates of position in a fairly short time even for well calibrated and stable sensors. Still, velocity estimation and dead reckoning are possible in many applications and gravity-free acceleration is one of the ingredients that make this possible.
+
+
+
