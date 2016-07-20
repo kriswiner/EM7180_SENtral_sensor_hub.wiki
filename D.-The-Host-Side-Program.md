@@ -399,5 +399,7 @@ and the linear acceleration with gravity removed is then simply:
         linay = ay + a32;
         linaz = az - a33;
 
-where ax, ay, and az are the properly scale, measured accelerations read from the EM7180. With the absolute orientation estimation and the dynamical linear acceleration it should be possible to estimate instantaneous velocities and even track position changes for short times. In more sophisticated approaches, the linear acceleration and the resulting velocity estimates are coupled with step counting and augmented with GPS velocity and position estimates for dead reckoning and pedometry applications.
+where ax, ay, and az are the properly scale, measured accelerations read from the EM7180. 
+
+With the absolute orientation estimation and the dynamical linear acceleration it should be possible to estimate instantaneous velocities and even track position changes for short times. In more sophisticated approaches, the linear acceleration and the resulting velocity estimates are coupled with step counting and augmented with GPS velocity and position estimates for dead reckoning and pedometry applications.
 
