@@ -265,7 +265,7 @@ After all this initialization the actual data reading might seem anti-climactic.
     az = (float)accelCount[2]*0.000488;  
     }
   
-    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x20) { // new gyro data available
+    if(eventStatus & 0x20) { // new gyro data available
     readSENtralGyroData(gyroCount);
   
     // Now we'll calculate the gyro value into actual dps's
@@ -274,7 +274,7 @@ After all this initialization the actual data reading might seem anti-climactic.
     gz = (float)gyroCount[2]*0.153;  
     }
 
-    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x08) { // new mag data available
+    if(eventStatus & 0x08) { // new mag data available
     readSENtralMagData(magCount);
   
     // Now we'll calculate the mag value into actual G's
@@ -283,13 +283,12 @@ After all this initialization the actual data reading might seem anti-climactic.
     mz = (float)magCount[2]*0.305176;  
     }
    
-    //   if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x04) { // new quaternion data available
+    if(eventStatus & 0x04) { // new quaternion data available
     readSENtralQuatData(Quat); 
-    //   }
+    }
 
     // get MS5637 pressure
-    if(readByte(EM7180_ADDRESS, EM7180_EventStatus) & 0x40) { // new baro data available
-    //   Serial.println("new Baro data!");
+    if(eventStatus & 0x40) { // new baro data available
     rawPressure = readSENtralBaroData();
     pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
 
