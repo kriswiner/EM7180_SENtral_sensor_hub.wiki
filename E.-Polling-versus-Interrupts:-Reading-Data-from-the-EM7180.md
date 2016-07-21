@@ -85,7 +85,7 @@ For polling, the program will look something like this:
     }
 
 
-You can see the polling strategy plainly in the code snippet above, which occurs at the top of the perpetual loop. The idea is to read the EventStatus register first thing, determine which bits are set, then take the appropriate action. Simple. If the error bit is set, read the error register to determine which error(s) is set and report to the user. if the new pressure data bit is set, read the new pressure sensor data, etc. This is logically very simple and is likely the first approach most users of the EM7180 will take. But using interrupts is not all that more complicated!
+You can see the polling strategy plainly in the code snippet above, which occurs at the top of the perpetual loop. The idea is to read the EventStatus register first thing, determine which bits are set, then take the appropriate action. If the error bit is set, read the error register to determine which error(s) is set and report to the user. If the new pressure data bit is set, read the new pressure sensor data, etc. This is logically very simple and is likely the first approach most users of the EM7180 will take. But using interrupts is not all that more complicated!
 
 Here's what you have to do. First, specify which digital IO pin on the host will be connected to the EM7180 interrupt. On the [Ultimate Sensor Fusion Solution](https://www.tindie.com/products/onehorse/ultimate-sensor-fusion-solution/), the EM7180 host interrupt is exposed on the lower right corner of the board edge and may be connected to any available host digital IO pin capable of handling interrupt service. In this example I chose host pin 14 at the top of the program before the setup (if using Arduino):
 
