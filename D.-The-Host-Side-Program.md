@@ -338,10 +338,10 @@ The function reads sixteen bytes starting with the address 0x00, defined in the 
        float f;    
        } u;     
 
-       u.ui32 =     (((uint32_t)buf[0]) +    
-               (((uint32_t)buf[1]) <<  8) +    
-               (((uint32_t)buf[2]) << 16) +     
-               (((uint32_t)buf[3]) << 24));     
+       u.ui32 = (((uint32_t)buf[0]) +    
+                (((uint32_t)buf[1]) <<  8) +    
+                (((uint32_t)buf[2]) << 16) +     
+                (((uint32_t)buf[3]) << 24));     
        return u.f;     
      }      
 
