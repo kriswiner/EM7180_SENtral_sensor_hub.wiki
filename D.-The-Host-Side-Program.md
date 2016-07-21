@@ -290,7 +290,7 @@ After all this initialization the actual data reading might seem anti-climactic.
     // get MS5637 pressure
     if(eventStatus & 0x40) { // new baro data available
     rawPressure = readSENtralBaroData();
-    pressure = (float)rawPressure*0.01f +1013.25f; // pressure in mBar
+    pressure = (float)rawPressure*0.01f + 1013.25f; // pressure in mBar
 
     // get MS5637 temperature
     rawTemperature = readSENtralTempData();  
