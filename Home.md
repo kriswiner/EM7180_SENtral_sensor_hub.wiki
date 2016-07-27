@@ -1,6 +1,6 @@
 **Welcome to the EM7180 SENtral Motion Co-Processor Wiki!**
 
-This wiki provides a User's Guide for the [SENtral](https://www.emdeveloper.com/?page_id=105) motion co-processor.
+This Wiki provides a User's Guide for the [SENtral](https://www.emdeveloper.com/?page_id=105) motion co-processor.
 
 
 
