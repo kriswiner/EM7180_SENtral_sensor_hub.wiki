@@ -2,4 +2,4 @@ Welcome to the EM7180 SENtral Motion Co-Processor wiki!
 
 This wiki provides a User's Guide for the [SENtral](https://www.emdeveloper.com/?page_id=105) motion co-processor.
 
-Content provided by Kris Winer and Greg Tomasch of Tlera Corporation (2016 All Rights Reserved)
+Content provided by Kris Winer and Greg Tomasch of Tlera Corporation.
