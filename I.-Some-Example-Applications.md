@@ -40,7 +40,7 @@ From the quite large to the very small, the **EM7180 Nano Board** is for wearabl
 
 This version has the usual EM7180 I2C address of 0x28 so an I2C multiplexer like the TCA9548A has to be used if more than one is needed to track subject motion, as is likely. Another version breaks out the EM7180 address pin so multiple EM7180 Nano Boards could be used without an I2C multiplexer  at the expense of an extra wire for toggling the address pin. Having an accurate absolute orientation solution from each Nano Board makes it easier to collate the motion from disparate sensors and relate the various orientations to a common reference frame.
 
-Next up is a small (1 inch x 1.5 inch) device for motion and asset tracking.
+Next up is a small (1 inch x 1.5 inch) device for **motion and asset tracking**.
 
 ![ESP8285_Motion_tracker](https://cloud.githubusercontent.com/assets/6698410/18418906/01d84ad6-7804-11e6-9bb0-1e6b8e0aa8ff.jpg)
 
