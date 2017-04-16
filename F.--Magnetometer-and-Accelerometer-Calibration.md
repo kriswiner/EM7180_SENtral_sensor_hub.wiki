@@ -7,6 +7,9 @@ A software sketch for the Teensy 3.x MCU development board and Teensyduino IDE
 Magnetometer Calibration and Warm Start
 As described in the previous section, this part of the procedure is to “teach” the EM7180’s algorithm to provide accurate heading estimation and store the algorithm’s calibrated state in the I2C EEPROM. It is assumed that the user has integrated the USFS board with a Teensy 3.x MCU board and has successfully loaded the test sketch using the Teensyduino IDE.
 a. Start the Teensy/USFS module and open a serial monitor window. The test sketch will go through the initialization sequence and then stop for user input.
+
+![](https://cloud.githubusercontent.com/assets/6698410/13199298/a59a18bc-d7d6-11e5-9b2d-0c3d98c50b49.jpg)
+
 b. Send a “0” to not execute Warm Start (WS). If the WS parameters have never been saved before, sending a “1” will load corrupt random data into the EM7180 algorithm… Most likely causing it to halt execution.
 
 c. The serial monitor will indicate that the WS is not active and will stop again for user input regarding acceleration calibration.
