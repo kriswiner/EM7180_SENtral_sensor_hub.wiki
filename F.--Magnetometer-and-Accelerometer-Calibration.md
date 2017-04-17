@@ -19,6 +19,10 @@ c. The serial monitor will indicate that the WS is not active and will stop agai
 
 d. Send a “0” to skip accelerometer calibration… This will be addressed in the next section. The sketch will start regularly updating the monitor with data. Move the USFS board in the typical figure 8 motion and/or slow rotation until the heading (Hardware Yaw) data reported on the monitor accurately estimates the true heading. In the example below, the EM7180 heading estimate is 282.26 degrees E of N. When satisfied with the estimate, send a “1” over the serial interface to save the WS parameters in the I2C EEPROM.
 
+![](https://cloud.githubusercontent.com/assets/6698410/13199311/e1fecaf0-d7d6-11e5-96bf-c3a0526bea20.jpg)
+
+![](https://cloud.githubusercontent.com/assets/6698410/13199317/041e48ea-d7d7-11e5-8516-525d770fb1cc.jpg)
+
 e. Now that valid WS data is stored in the I2C EEPROM, power-cycle the Teensy/USFS module to restart it. Option “1” can now be selected to activate the Warm Start feature. It is suggested to do so and verify that the USFS board reports similar values upon restart as it did before being reset.
 
 ### Accelerometer Calibration
