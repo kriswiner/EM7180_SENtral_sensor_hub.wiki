@@ -4,6 +4,8 @@ This wiki provides a User's Guide for the [SENtral](https://www.emdeveloper.com/
 
 
 
-Content by Kris Winer and Greg Tomasch of Tlera Corporation. _Please send comments and questions to: tleracrop@gmail.com._
+Content by Kris Winer and Greg Tomasch of Tlera Corporation. 
+
+_Please send comments and questions to: tleracrop@gmail.com._
 
 _Permission is hereby granted for use of any or all parts of this wiki with attribution._
