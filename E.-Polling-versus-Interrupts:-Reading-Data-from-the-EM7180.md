@@ -91,10 +91,10 @@ Here's what you have to do. First, specify which digital IO pin on the host will
 
 
       int intPin = 14;  // This can be changed to any available GPIO
-      bool newData = false;
+      volatile bool newData = false;
 
 
-I also have a flag I am going to set as part of the interrupt service routine.
+I also have a flag I am going to set as part of the interrupt service routine. It is important to declare this flag as ``volatile`` so that it is not optimized away by the compiler.
 
 Next I need to set the pin mode of the host interrupt pin, typically done in the setup portion of the program for Arduino users:
 
