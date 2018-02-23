@@ -1,4 +1,4 @@
-The SENtral requires a host and the host requires a program to tell it how to initialize, configure and read from the SENtral. The host side program required to get the full function from the Ultimate Sensor Fusion Solution is reposited [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/blob/master/EM7180_MPU9250%2BBMP280.ino). It is extremely well commented and most of it is self explanatory but we will look at specific portions with a fuller explanation next.
+The SENtral requires a host and the host requires a program to tell it how to initialize, configure and read from the SENtral. The host side program required to get the full function from the Ultimate Sensor Fusion Solution is reposited [here](https://github.com/kriswiner/EM7180_SENtral_sensor_hub/blob/master/EM7180_MPU9250_BMP280.ino). It is extremely well commented and most of it is self explanatory but we will look at specific portions with a fuller explanation next.
 
 **SENtral Initialization**
 
