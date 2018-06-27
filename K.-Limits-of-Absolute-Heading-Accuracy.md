@@ -95,7 +95,7 @@ _Table I	Comparison of PNICorp's proprietary sensor fusion algorithm with and wi
 
 In all three cases, the EM7180’s algorithm performed better when accelerometer and magnetometer sensor corrections were applied, as compared to just relying on the EM7180’s ability to self-calibrate. In the case of the problematic Invensense sensor (Sentral_INV_USFS_1) the impact of applying the enhanced calibration techniques was quite profound; the rms heading error improved from 12.5 to 2.2 degrees.
 
-We noticed that despite calibration enhancement the heading accuracy achievable with each sensor breakout board still appears to be specific to the board. This was especially true for the MPU9250 solutions. If the MPU9250 magnetometer offset biases were particularly large, then the resulting heading accuracy would suffer no matter how well we calibrated-out the offsets. This makes sense if the bias offsets are due to large assembly strains and the magnetometer is far from its normal operating conditions. We noticed this less for the ST sensors, perhaps because the separate physical packages make such assembly strain less likely or less severe. So perhaps there is an advantage in having a 9 DoF solution requiring two sensor packages despite the added costs in board area and alignment effort. Also, the LIS2MDL is not a Hall sensor, rather it uses [anisotropic magnetoresistance](#http://www.memsic.com/userfiles/files/publications/Articles/Electronic_Products_Feb_ 2012_Magnetometer.pdf) so is less affected by temperature changes and seems to offer more stable performance compared to many Hall sensors.
+We noticed that despite calibration enhancement the heading accuracy achievable with each sensor breakout board still appears to be specific to the board. This was especially true for the MPU9250 solutions. If the MPU9250 magnetometer offset biases were particularly large, then the resulting heading accuracy would suffer no matter how well we calibrated-out the offsets. This makes sense if the bias offsets are due to large assembly strains and the magnetometer is far from its normal operating conditions. We noticed this less for the ST sensors, perhaps because the separate physical packages make such assembly strain less likely or less severe. So perhaps there is an advantage in having a 9 DoF solution requiring two sensor packages despite the added costs in board area and alignment effort. Also, the LIS2MDL is not a Hall sensor, rather it uses [anisotropic magnetoresistance](http://www.memsic.com/userfiles/files/publications/Articles/Electronic_Products_Feb_ 2012_Magnetometer.pdf) so is less affected by temperature changes and seems to offer more stable performance compared to many Hall sensors.
 
 The rms heading accuracy in the four tests above varies between 0.8 and 2.2 degrees rms with these two particular ST sensors performing better overall in terms of both heading accuracy and performance consistency. In all cases there is clearly a quasi-sinusoidal systematic error component. This clearly indicates that our “sophisticated” sensor calibration techniques are still not addressing all sources of systematic error. Our future work will investigate an augmented version of the “Six position” accelerometer calibration technique to generate the full 3x3 correction matrix for the accelerometer sensors. We also acknowledge that the magnetometer and accelerometer axes can be rotated with respect to each other and that any impact from this eventuality is currently unaddressed.
 
@@ -119,27 +119,11 @@ _Figure 7	Absolute heading error as a function of true heading plotted for two d
 Table II shows a side-by-side comparison of the SpacePoint and simultaneous Madgwick filter results. Clearly, the SpacePoint algorithm’s performance is superior.
 
 
-Sensor
-RMS Heading Error
+![Table 2](https://user-images.githubusercontent.com/6698410/41987049-f1d7e064-79ec-11e8-8e8f-145565701782.jpg)
 
-SpacePoint Result (deg)
-Madgwick Filter Result (deg)
-INV_PROD_1
-1.2
-1.5
-INV_PROD_2
-0.8
-0.8
-ST_PROD_1
-1.2
-3.0
-ST_PROD_2
-0.9
-1.9
+_Table II	Comparison of PNICorp's proprietary sensor fusion algorithm with the 9 DoF Madgwick fusion filter._
 
-Table II	Comparison of PNICorp's proprietary sensor fusion algorithm with the 9 DoF Madgwick fusion filter.
-
-Conclusions
+## Conclusions
 
 We have only examined a small sampling of  MPU9250 and LSM6DSM+LIS2MDL breakout boards using these methods, and heading estimation is limited to a 2D plane, but we can still draw some conclusions from such limited testing.
 
