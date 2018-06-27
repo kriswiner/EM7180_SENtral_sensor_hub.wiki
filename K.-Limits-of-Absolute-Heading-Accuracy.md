@@ -59,7 +59,7 @@ The goal of magnetometer calibration is also to remove both the offset biases as
 
 We purchased a used Zeiss rotation stage from a seller on E-Bay for the heading measurements.
 
-
+![Figure 2](https://user-images.githubusercontent.com/6698410/41986270-80371b3e-79ea-11e8-97fc-f82c2fc8c6f0.png)
 _Figure 2 	Zeiss rotation stage used for the heading measurements. Sensor breakout is mounted via machine pin headers onto a STM32L476 development board, which fits into a slot machined into the acrylic cylinder for rigid and reproducible mounting._
 
 The stage bezel is graduated in degrees and has a micrometer for turning and a stop for secure positioning. The rotation stage is capable of 0.1-degree accuracy.
@@ -68,7 +68,7 @@ We added an acrylic cylinder mounted onto the center of the stage with adhesive 
 
 The measurement procedure was to calibrate the sensors, level the stage on the table, mount the sensor board on top of an acrylic cylinder in the center of the rotation stage, place the stage at a known heading and record an average of 300 readings. Then rotate the stage 15 degrees and repeat the measurement. The data was automatically downloaded into an excel spreadsheet where differences and standard deviations were calculated.
 
-Measurement Results
+### Measurement Results
 
 Typical results for the MPU9250 and LSM6DSM+LIS2MDL using PNI Corp's proprietary fusion algorithms embedded in the EM7180 motion co-processor are shown in Figure 3. In this case we only rely upon EM7180’s internal self-calibration capabilities; no bias offsets or scale corrections were sent to the EM7180.
 
