@@ -4,7 +4,7 @@ June 1, 2018
 
 _We measure the absolute heading accuracy achievable using two popular MEMs motion sensor suites and a variety of readily-available calibration and sensor fusion solutions. We find that absolute heading error of 2 degrees rms is routinely obtainable and that, in many cases, 1-degree rms error can be achieved. Examination of the residual error shows it systematic and quasi-sinusoidal. We expect heading accuracy can be improved further as clearly one or more fundamental sources of error remain unaddressed. Two areas that seem potentially fruitful for exploration are correction of accelerometer sensor non-orthogonality and misalignment between the accelerometer and magnetometer sensors._
 
-# Introduction
+## Introduction
 
 Improvements in micro-electro-mechanical systems ([MEMS](https://en.wikipedia.org/wiki/Microelectromechanical_systems)) technology and the advent of open-source, computationally-efficient sensor fusion [algorithms](https://github.com/kriswiner/MPU6050/wiki/Affordable-9-DoF-Sensor-Fusion) have made accurate absolute orientation estimation available at very low cost. While [pitch and roll](https://en.wikipedia.org/wiki/Flight_dynamics) can be estimated with an accuracy of < 1 degree root-mean-square (rms or 1 sigma error) using just a three-axis accelerometer, a three-axis gyroscope, and straightforward sensor fusion [methods](http://x-io.co.uk/open-source-imu-and-ahrs-algorithms/), absolute heading requires a 9 degree-of-freedom (9 DoF) solution (accelerometer, gyroscope, and magnetometer) as well as more sophisticated calibration and sensor fusion algorithms. We have [found](#https://github.com/kriswiner/MPU6050/wiki/Hardware-Sensor-Fusion-Solutions) that using simple offset bias calibration, open-source sensor fusion algorithms, and 9 DoF MEMS motion sensors, typical absolute heading errors of ~4 degree rms are routinely achievable in a relatively crude 90-degree-turning test. This accuracy is fine for [video](http://www.varesano.net/blog/fabio/initial-implementation-9-domdof-marg-imu-orientation-filter-adxl345-itg3200-and-hmc5843-a) demonstrations but for real-world applications--like ergonometrics, head tracking, dead reckoning, and autonomous flight control--absolute heading accuracy needs to be ~1 degree rms or better.
 
@@ -19,7 +19,7 @@ Here we estimate the limits to absolute heading accuracy achievable using inexpe
 **Despite the increased sophistication, the calibration and fusion methods are readily available and straightforward to implement for those whose applications require the best available absolute orientation accuracy.**
 
 
-# General Approach
+## General Approach
 
 [EM Microelectronic's](http://www.swatchgroup.com/en/group_profile/innovation_powerhouse/the_internet_of_things_overview/combining_sensors_intelligently_low_power_sensor_fusion) sensor fusion co-processor does an impressive job of taking data from low-cost MEMS sensors with no additional calibration and converging to a stable and accurate absolute orientation solution. This is done by internally comparing the gravitational and magnetic orientation solutions and adjusting the sensor signals according to a set of assumptions in the adaptation algorithm. However, the EM7180 cannot perfectly compensate for all sensor imperfections in all circumstances. Occasionally, for an individual set of sensors the EM7180 struggles to converge to a stable solution and might also suffer from residual heading error. We have found that estimating the accelerometer and magnetometer sensor bias offsets and axis scale error corrections and inputting these into the EM7180 at startup can overcome this limitation in most cases.
 
@@ -39,13 +39,13 @@ In order to start answering these questions, we have undertaken a _simultaneous_
 
 To do this, we let the EM7180 calculate its orientation solution as usual and simultaneously output the raw sensor data stream. We applied accelerometer and magnetometer calibration corrections on the host MCU and processed the data into parallel orientation solutions using our own proprietary fusion algorithm or the open-source Madgwick fusion algorithm. Note that both methods were being applied to the same sensor data at the same time, eliminating all questions of trial-to-trial sensor variability.
 
-## Sensor Platforms
+### Sensor Platforms
 
 We consider Invensense's [MPU9250](#https://www.invensense.com/products/motion-tracking/9-axis/mpu-9250/) (MPU6500 accelerometer/gyroscope with embedded AK8963C magnetometer) 9 DoF motion sensor and ST Microelectronic’s [LSM6DSM](#http://www.st.com/en/mems-and-sensors/lsm6dsm.html) combination accelerometer/gyroscope coupled with ST Microelectronic's [LIS2MDL](#http://www.st.com/en/mems-and-sensors/lis2mdl.html) magnetometer. Absolute orientation accuracy depends mostly on the quality of the underlying sensor data and how well the sensors are calibrated; no amount of sensor fusion sophistication can make up for jittery data with large offset biases. These two sensor suites have proven to be stable, low-jitter sensors capable of excellent heading accuracy as we will show. We pair the sensors with EM Microelectronic's [EM7180](#https://www.pnicorp.com/sentral/) motion co-processor.  The EM7180 is an I2C master to the slave sensors and manages configuration of and data reading from the sensors. The EM7180 provides scaled or raw sensor data and orientation quaternions to the MCU (Cortex M4F 80 MHz STM32L4) host. The EM7180 uses PNICorp's “SpacePointTM” proprietary adaptive fusion algorithm and in most cases provides absolute heading accuracy of 2 degrees rms or better with these sensors.
 ![Figure 1a](https://user-images.githubusercontent.com/6698410/41985878-6a8c0304-79e9-11e8-9d02-3d85448a0877.png)
-Figure 1a	Production version of one of the two MPU9250 breakout boards we used for these tests. 			MPU9250 is in the center, EM7180 at lower left.
-
-Figure 1 b	Prototype version of one of the two LSM6DSM+LIS2MDL breakout boards we used for 			these tests. LSM6DSM is in the center, LIS2MDL is top left, EM7180 at lower left.
+_Figure 1a	Production version of one of the two MPU9250 breakout boards we used for these tests. 			MPU9250 is in the center, EM7180 at lower left._
+![Figure 1b](https://user-images.githubusercontent.com/6698410/41985965-9948c5b0-79e9-11e8-813e-d55bcb077b0e.png)
+_Figure 1 b	Prototype version of one of the two LSM6DSM+LIS2MDL breakout boards we used for 			these tests. LSM6DSM is in the center, LIS2MDL is top left, EM7180 at lower left._
 
 Sensor Calibration
 
