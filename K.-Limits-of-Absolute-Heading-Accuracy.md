@@ -111,9 +111,9 @@ In Figures 6 we show results generated using the popular open-source 9 DoF Madgw
 
 _Figure 6	Results of Madgwick 9DOF filter using two different production breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. The heading error is generally poorer than either the EM7180 SpacePoint algorithm or our own proprietary fusion filter (Figures 5 and 7)._
 
+![Figure 7](https://user-images.githubusercontent.com/6698410/41986980-b73728c0-79ec-11e8-8bd4-994eed1d7d1e.png)
 
-
-Figure 7	Absolute heading error as a function of true heading plotted for two different production breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. Sensor fusion was done using PNICorp's proprietary algorithm with enhanced calibration. Blue and orange are MPU9250, gray and yellow are the LSM6DSM+LIS2MDL. This data is shown here to provide context for the results presented in Figure 6.
+_Figure 7	Absolute heading error as a function of true heading plotted for two different production breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. Sensor fusion was done using PNICorp's proprietary algorithm with enhanced calibration. Blue and orange are MPU9250, gray and yellow are the LSM6DSM+LIS2MDL. This data is shown here to provide context for the results presented in Figure 6._
 
 
 Table II shows a side-by-side comparison of the SpacePoint and simultaneous Madgwick filter results. Clearly, the SpacePoint algorithm’s performance is superior.
