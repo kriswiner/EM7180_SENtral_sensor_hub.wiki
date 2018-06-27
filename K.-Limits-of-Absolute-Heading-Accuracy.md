@@ -46,6 +46,7 @@ We consider Invensense's [MPU9250](#https://www.invensense.com/products/motion-t
 ![Figure 1a](https://user-images.githubusercontent.com/6698410/41985878-6a8c0304-79e9-11e8-9d02-3d85448a0877.png)
 _Figure 1a	Production version of one of the two MPU9250 breakout boards we used for these tests. 			MPU9250 is in the center, EM7180 at lower left._
 
+
 ![Figure 1b](https://user-images.githubusercontent.com/6698410/41985965-9948c5b0-79e9-11e8-813e-d55bcb077b0e.png)
 _Figure 1 b	Prototype version of one of the two LSM6DSM+LIS2MDL breakout boards we used for 			these tests. LSM6DSM is in the center, LIS2MDL is top left, EM7180 at lower left._
 
@@ -106,10 +107,9 @@ _Figure 5	Results of our proprietary filter using the same two different breakou
 
 In Figures 6 we show results generated using the popular open-source 9 DoF Madgwick fusion filter. In this case we used a different set of production USFS sensors because the original prototype set was no longer available. We used the same simultaneous calculation method to evaluate the performance of the Madgwick 9 DoF algorithm and compare directly to the EM7180’s SpacePoint algorithm results, shown in Figure 7 for reference. The rms heading error for the EM7180-based results ranged from 0.82 to 1.2 degrees while the Madgwick-based heading error ranged from 0.76 to 3.0 degrees. So for one instance in four the Madgwick result was as good as the SpacePoint result but in the other three trials the Madgwick result was significantly worse.
 
+![Figure 6](https://user-images.githubusercontent.com/6698410/41986913-7fed3b0c-79ec-11e8-8391-c7ccd3ba9561.png)
 
-
-
-Figure 6	Results of Madgwick 9DOF filter using two different production breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. The heading error is generally poorer than either the EM7180 SpacePoint algorithm or our own proprietary fusion filter (Figures 5 and 7)
+_Figure 6	Results of Madgwick 9DOF filter using two different production breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. The heading error is generally poorer than either the EM7180 SpacePoint algorithm or our own proprietary fusion filter (Figures 5 and 7)._
 
 
 
