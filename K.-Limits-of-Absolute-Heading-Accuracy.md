@@ -88,26 +88,13 @@ _Figure 4	Absolute heading error as a function of true heading plotted for two d
 Table I shows the rms heading accuracy for the three sensors characterized in Figure 3 with and without enhanced sensor calibration.
 
 
-Sensor
-RMS Heading Error
+![Table 1](https://user-images.githubusercontent.com/6698410/41986763-e8bad24e-79eb-11e8-8de9-da34ee500d39.jpg)
 
-Enhanced Sensor Cal (deg)
-EM7180 Internal Cal Only (deg)
-Sentral_INV_USFS_1
-2.2
-12.5
-Sentral_ST_USFS_1
-1.5
-2.9
-Sentral_ST_USFS_2
-0.8
-1.0
-
-Table I	Comparison of PNICorp's proprietary sensor fusion algorithm with and without accelerometer and magnetometer bias offset and scale corrections. Depending upon the particular sensor, the impact of the “Enhanced” sensor calibrations can range from minimal to profound.
+_Table I	Comparison of PNICorp's proprietary sensor fusion algorithm with and without accelerometer and magnetometer bias offset and scale corrections. Depending upon the particular sensor, the impact of the “Enhanced” sensor calibrations can range from minimal to profound._
 
 In all three cases, the EM7180’s algorithm performed better when accelerometer and magnetometer sensor corrections were applied, as compared to just relying on the EM7180’s ability to self-calibrate. In the case of the problematic Invensense sensor (Sentral_INV_USFS_1) the impact of applying the enhanced calibration techniques was quite profound; the rms heading error improved from 12.5 to 2.2 degrees.
 
-We noticed that despite calibration enhancement the heading accuracy achievable with each sensor breakout board still appears to be specific to the board. This was especially true for the MPU9250 solutions. If the MPU9250 magnetometer offset biases were particularly large, then the resulting heading accuracy would suffer no matter how well we calibrated-out the offsets. This makes sense if the bias offsets are due to large assembly strains and the magnetometer is far from its normal operating conditions. We noticed this less for the ST sensors, perhaps because the separate physical packages make such assembly strain less likely or less severe. So perhaps there is an advantage in having a 9 DoF solution requiring two sensor packages despite the added costs in board area and alignment effort. Also, the LIS2MDL is not a Hall sensor, rather it uses anisotropic magnetoresistance so is less affected by temperature changes and seems to offer more stable performance compared to many Hall sensors.
+We noticed that despite calibration enhancement the heading accuracy achievable with each sensor breakout board still appears to be specific to the board. This was especially true for the MPU9250 solutions. If the MPU9250 magnetometer offset biases were particularly large, then the resulting heading accuracy would suffer no matter how well we calibrated-out the offsets. This makes sense if the bias offsets are due to large assembly strains and the magnetometer is far from its normal operating conditions. We noticed this less for the ST sensors, perhaps because the separate physical packages make such assembly strain less likely or less severe. So perhaps there is an advantage in having a 9 DoF solution requiring two sensor packages despite the added costs in board area and alignment effort. Also, the LIS2MDL is not a Hall sensor, rather it uses [anisotropic magnetoresistance](#http://www.memsic.com/userfiles/files/publications/Articles/Electronic_Products_Feb_ 2012_Magnetometer.pdf) so is less affected by temperature changes and seems to offer more stable performance compared to many Hall sensors.
 
 The rms heading accuracy in the four tests above varies between 0.8 and 2.2 degrees rms with these two particular ST sensors performing better overall in terms of both heading accuracy and performance consistency. In all cases there is clearly a quasi-sinusoidal systematic error component. This clearly indicates that our “sophisticated” sensor calibration techniques are still not addressing all sources of systematic error. Our future work will investigate an augmented version of the “Six position” accelerometer calibration technique to generate the full 3x3 correction matrix for the accelerometer sensors. We also acknowledge that the magnetometer and accelerometer axes can be rotated with respect to each other and that any impact from this eventuality is currently unaddressed.
 
