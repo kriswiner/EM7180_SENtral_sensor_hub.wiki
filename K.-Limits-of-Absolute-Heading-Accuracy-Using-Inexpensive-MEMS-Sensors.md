@@ -2,7 +2,7 @@ Gregory Tomasch and Kris Winer, Tlera Corporation, _tleracorp@gmail.com_
 
 June 1, 2018
 
-_We measure the absolute heading accuracy achievable using two popular MEMs motion sensor suites and a variety of readily-available calibration and sensor fusion solutions. We find that absolute heading error of 2 degrees rms is routinely obtainable and that, in many cases, 1-degree rms error can be achieved. Examination of the residual error shows it to be systematic and quasi-sinusoidal. We expect heading accuracy can be improved further by addressing one or more sources of residual error: correction of accelerometer sensor non-orthogonality and misalignment between accelerometer and magnetometer sensor axes._
+_We measure the absolute heading accuracy achievable using two popular MEMs motion sensor suites and a variety of readily-available calibration and sensor fusion solutions. We find that absolute heading error of 2 degrees rms is routinely obtainable and that, in many cases, 1-degree rms error can be achieved. Examination of the residual error shows it to be systematic and quasi-sinusoidal. We expect heading accuracy can be improved further by addressing one or more sources of residual error including: correction of accelerometer sensor non-orthogonality and misalignment between accelerometer and magnetometer sensor axes._
 
 ## Introduction
 
