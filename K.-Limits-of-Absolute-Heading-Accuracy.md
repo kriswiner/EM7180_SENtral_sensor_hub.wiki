@@ -42,8 +42,10 @@ To do this, we let the EM7180 calculate its orientation solution as usual and si
 ### Sensor Platforms
 
 We consider Invensense's [MPU9250](#https://www.invensense.com/products/motion-tracking/9-axis/mpu-9250/) (MPU6500 accelerometer/gyroscope with embedded AK8963C magnetometer) 9 DoF motion sensor and ST Microelectronic’s [LSM6DSM](#http://www.st.com/en/mems-and-sensors/lsm6dsm.html) combination accelerometer/gyroscope coupled with ST Microelectronic's [LIS2MDL](#http://www.st.com/en/mems-and-sensors/lis2mdl.html) magnetometer. Absolute orientation accuracy depends mostly on the quality of the underlying sensor data and how well the sensors are calibrated; no amount of sensor fusion sophistication can make up for jittery data with large offset biases. These two sensor suites have proven to be stable, low-jitter sensors capable of excellent heading accuracy as we will show. We pair the sensors with EM Microelectronic's [EM7180](#https://www.pnicorp.com/sentral/) motion co-processor.  The EM7180 is an I2C master to the slave sensors and manages configuration of and data reading from the sensors. The EM7180 provides scaled or raw sensor data and orientation quaternions to the MCU (Cortex M4F 80 MHz STM32L4) host. The EM7180 uses PNICorp's “SpacePointTM” proprietary adaptive fusion algorithm and in most cases provides absolute heading accuracy of 2 degrees rms or better with these sensors.
+
 ![Figure 1a](https://user-images.githubusercontent.com/6698410/41985878-6a8c0304-79e9-11e8-9d02-3d85448a0877.png)
 _Figure 1a	Production version of one of the two MPU9250 breakout boards we used for these tests. 			MPU9250 is in the center, EM7180 at lower left._
+
 ![Figure 1b](https://user-images.githubusercontent.com/6698410/41985965-9948c5b0-79e9-11e8-813e-d55bcb077b0e.png)
 _Figure 1 b	Prototype version of one of the two LSM6DSM+LIS2MDL breakout boards we used for 			these tests. LSM6DSM is in the center, LIS2MDL is top left, EM7180 at lower left._
 
@@ -72,9 +74,9 @@ The measurement procedure was to calibrate the sensors, level the stage on the t
 
 Typical results for the MPU9250 and LSM6DSM+LIS2MDL using PNI Corp's proprietary fusion algorithms embedded in the EM7180 motion co-processor are shown in Figure 3. In this case we only rely upon EM7180’s internal self-calibration capabilities; no bias offsets or scale corrections were sent to the EM7180.
 
+![Figure 3](https://user-images.githubusercontent.com/6698410/41986360-c26c977c-79ea-11e8-8a24-4c630650a95e.png)
 
-
-Figure 3	Absolute heading error as a function of true heading plotted for one MPU9250 and two LSM6DSM+LISMDL breakout boards for the solutions using PNICorp's proprietary sensor fusion algorithms but without sensor offset and scale corrections applied. Blue is the MPU9250, gray and orange are the LSM6DSM+LIS2MDL.  Depending upon the nature and degree of sensor imperfections, the residual heading error can vary dramatically
+_Figure 3	Absolute heading error as a function of true heading plotted for one MPU9250 and two LSM6DSM+LISMDL breakout boards for the solutions using PNICorp's proprietary sensor fusion algorithms but without sensor offset and scale corrections applied. Blue is the MPU9250, gray and orange are the LSM6DSM+LIS2MDL.  Depending upon the nature and degree of sensor imperfections, the residual heading error can vary dramatically._
 
 Simply relying on the EM7180 to internally compensate for all sensor non-ideality clearly has its limits; many sensor sets yield good to excellent performance (1.0 – 3.0 degrees rms) while occasionally others give an abysmal outcome (12.5 degrees rms in this case). These results are consistent with our early experience using the EM7180. In order to achieve better and more predictable results, we set about developing better accelerometer and magnetometer calibration techniques. We use these to enhance the performance of the SpacePoint algorithm by pre-loading the EM7180 with bias offsets and scale corrections for the individual sensors. Figure 4 shows heading error results for the same three sensors characterized in the previous figure plus an additional Invensense USFS sensor set. Using the calibration enhancements, the results are both very good and dramatically more consistent.
 
