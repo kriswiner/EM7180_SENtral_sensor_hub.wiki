@@ -80,9 +80,9 @@ _Figure 3	Absolute heading error as a function of true heading plotted for one M
 
 Simply relying on the EM7180 to internally compensate for all sensor non-ideality clearly has its limits; many sensor sets yield good to excellent performance (1.0 – 3.0 degrees rms) while occasionally others give an abysmal outcome (12.5 degrees rms in this case). These results are consistent with our early experience using the EM7180. In order to achieve better and more predictable results, we set about developing better accelerometer and magnetometer calibration techniques. We use these to enhance the performance of the SpacePoint algorithm by pre-loading the EM7180 with bias offsets and scale corrections for the individual sensors. Figure 4 shows heading error results for the same three sensors characterized in the previous figure plus an additional Invensense USFS sensor set. Using the calibration enhancements, the results are both very good and dramatically more consistent.
 
+![Figure 4](https://user-images.githubusercontent.com/6698410/41986452-06e1da16-79eb-11e8-8d8b-db6f702bad2b.png)
 
-
-Figure 4	Absolute heading error as a function of true heading plotted for two different breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. Sensor fusion was done using PNICorp's proprietary algorithm and calibration was enhanced by pre-loading the EM7180 with accelerometer/magnetometer bias offsets and scale corrections. Blue and orange are MPU9250, gray and yellow are the LSM6DSM+LIS2MDL.  The ST sensor boards are remarkably consistent with rms heading error approaching 1 degree. All data show signs of remaining systematic error.
+_Figure 4	Absolute heading error as a function of true heading plotted for two different breakout boards each for the MPU9250 and LSM6DSM+LISMDL solutions. Sensor fusion was done using PNICorp's proprietary algorithm and calibration was enhanced by pre-loading the EM7180 with accelerometer/magnetometer bias offsets and scale corrections. Blue and orange are MPU9250, gray and yellow are the LSM6DSM+LIS2MDL.  The ST sensor boards are remarkably consistent with rms heading error approaching 1 degree. All data show signs of remaining systematic error._
 
 
 Table I shows the rms heading accuracy for the three sensors characterized in Figure 3 with and without enhanced sensor calibration.
