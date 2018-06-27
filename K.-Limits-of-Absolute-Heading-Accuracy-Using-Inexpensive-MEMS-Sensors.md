@@ -10,9 +10,9 @@ Improvements in micro-electro-mechanical systems ([MEMS](https://en.wikipedia.or
 
 Here we estimate the limits to absolute heading accuracy achievable using inexpensive MEMs motion sensors with the following improvements in method:
 	
-* **Calibration**- we use more sophisticated methods of accelerometer and magnetometer calibration for the off-board fusion algorithms and input sensor offset/scale corrections into the EM7180;
-
 * **Fusion algorithms**- we use both open-source and proprietary fusion algorithms for comparison to PNI Corp’s “SpacePointTM” adaptive fusion algorithm embedded in the EM7180 motion co-processor;
+
+* **Calibration**- we use more sophisticated methods of accelerometer and magnetometer calibration for the off-board fusion algorithms and input sensor offset/scale corrections into the EM7180;
 
 * **Test method**- we calculate the EM7180 and off-board orientation solutions simultaneously and use an accurate 2D rotation stage to estimate absolute heading errors.
 
