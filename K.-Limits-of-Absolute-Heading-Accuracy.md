@@ -70,7 +70,7 @@ We added an acrylic cylinder mounted onto the center of the stage with adhesive 
 
 The measurement procedure was to calibrate the sensors, level the stage on the table, mount the sensor board on top of an acrylic cylinder in the center of the rotation stage, place the stage at a known heading and record an average of 300 readings. Then rotate the stage 15 degrees and repeat the measurement. The data was automatically downloaded into an excel spreadsheet where differences and standard deviations were calculated.
 
-### Measurement Results
+## Measurement Results
 
 Typical results for the MPU9250 and LSM6DSM+LIS2MDL using PNI Corp's proprietary fusion algorithms embedded in the EM7180 motion co-processor are shown in Figure 3. In this case we only rely upon EM7180’s internal self-calibration capabilities; no bias offsets or scale corrections were sent to the EM7180.
 
