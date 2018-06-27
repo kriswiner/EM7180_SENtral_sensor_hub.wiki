@@ -47,20 +47,20 @@ _Figure 1a	Production version of one of the two MPU9250 breakout boards we used 
 ![Figure 1b](https://user-images.githubusercontent.com/6698410/41985965-9948c5b0-79e9-11e8-813e-d55bcb077b0e.png)
 _Figure 1 b	Prototype version of one of the two LSM6DSM+LIS2MDL breakout boards we used for 			these tests. LSM6DSM is in the center, LIS2MDL is top left, EM7180 at lower left._
 
-Sensor Calibration
+### Sensor Calibration
 
 Calibrating the gyroscopes is straightforward. We make use of the built-in calibration of the EM7180 which calculates the gyro offset biases when the sensors are at rest. Even without the use of the EM7180, calculating gyroscope offset bias this way, with the sensors flat (pcb normal to gravity direction) and motionless is adequate. One could go further (we have not) by measuring and correcting the differences in axial response.
 
-The goal of accelerometer calibration is to remove both the offset biases as well as the axial scaling differences. A popular simple method for estimating accelerometer offset biases is to place the sensors flat and motionless and average the accelerometer readings (accounting for gravity on the z axis). A better although more time consuming method that we use here is to align each accelerometer axis (+/-x, +/- y, +/- z) with gravity, average readings to provide both offset biases and axes scaling correction.
+The goal of accelerometer calibration is to remove both the offset biases as well as the axial scaling differences. A popular simple method for estimating accelerometer offset biases is to place the sensors flat and motionless and average the accelerometer readings (accounting for gravity on the z axis). A [better](#https://github.com/kriswiner/EM7180_SENtral_sensor_hub/wiki/F.--Magnetometer-and-Accelerometer-Calibration) although more time consuming method that we use here is to align each accelerometer axis (+/-x, +/- y, +/- z) with gravity, average readings to provide both offset biases and axes scaling correction.
 
-The goal of magnetometer calibration is also to remove both the offset biases as well as the axial scaling differences. In this case, we need to rotate the magnetometer throughout 3-Space such that we adequately sample the entire 3D response surface. This will provide a cloud of points generally in the form of an ellipsoid with two foci and not a sphere centered at the zero-field origin as we desire.  A marginally adequate method for magnetometer calibration is to center the ellipsoid on the origin (estimate simple offset biases) and scale the axial responses. But a better though more computationally intensive method we use here is to fit an ellipsoid to the cloud of points and create a 3x3 calibration matrix to spherize the response surface and center it on the origin.  
+The goal of magnetometer calibration is also to remove both the offset biases as well as the axial scaling differences. In this case, we need to rotate the magnetometer throughout 3-Space such that we adequately sample the entire 3D response surface. This will provide a [cloud of points](#https://github.com/kriswiner/MPU6050/wiki/Simple-and-Effective-Magnetometer-Calibration) generally in the form of an ellipsoid with two foci and not a sphere centered at the zero-field origin as we desire.  A marginally adequate method for magnetometer calibration is to center the ellipsoid on the origin (estimate simple offset biases) and scale the axial responses. But a [better](file:///C:/Users/Gregory/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/XHPND955/(https:/www.nxp.com/docs/en/application-note/AN4246.pdf)) though more computationally intensive method we use here is to fit an ellipsoid to the cloud of points and create a 3x3 calibration matrix to spherize the response surface and center it on the origin.  
 
-Heading Measurement
+### Heading Measurement
 
 We purchased a used Zeiss rotation stage from a seller on E-Bay for the heading measurements.
 
 
-Figure 2 	Zeiss rotation stage used for the heading measurements. Sensor breakout is mounted via machine pin headers onto a STM32L476 development board, which fits into a slot machined into the acrylic cylinder for rigid and reproducible mounting.
+_Figure 2 	Zeiss rotation stage used for the heading measurements. Sensor breakout is mounted via machine pin headers onto a STM32L476 development board, which fits into a slot machined into the acrylic cylinder for rigid and reproducible mounting._
 
 The stage bezel is graduated in degrees and has a micrometer for turning and a stop for secure positioning. The rotation stage is capable of 0.1-degree accuracy.
 
